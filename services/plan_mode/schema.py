@@ -23,6 +23,7 @@ class VisualKind(str, Enum):
     PEXELS_VIDEO = "pexels_video"    # needs PEXELS_API_KEY
     URL = "url"                      # direct http(s) URL or local file (image or video)
     TEXT_CARD = "text_card"          # generated title card, fully offline
+    CHART = "chart"                  # animated bar chart from `chart` data, fully offline
 
 
 _QUERY_KINDS = {VisualKind.WIKIMEDIA, VisualKind.PEXELS_IMAGE, VisualKind.PEXELS_VIDEO}
@@ -33,6 +34,32 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class ChartSpec(_Strict):
+    """Data for an animated bar chart. Only put numbers here that a cited source states."""
+
+    type: Literal["bar"] = "bar"
+    title: str = Field(..., min_length=1)
+    labels: list[str] = Field(..., min_length=1, max_length=6)
+    values: list[float] = Field(..., min_length=1, max_length=6)
+    fmt: str = Field("{:g}", description="Python format for the value label, e.g. '{:+.0f}%'")
+    colors: list[str] | None = Field(None, description="Optional #rrggbb per bar")
+    source: str = Field("", description="Shown under the chart as 'Source: ...'")
+    stagger_seconds: float = Field(0.18, ge=0, le=30, description="Delay between each bar starting to grow; "
+                                   "raise it when the voice reaches each number seconds apart")
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "ChartSpec":
+        if len(self.labels) != len(self.values):
+            raise ValueError("chart labels and values must have the same length")
+        if self.colors is not None and len(self.colors) != len(self.values):
+            raise ValueError("chart colors must match the number of values")
+        try:
+            self.fmt.format(1.0)
+        except (ValueError, IndexError, KeyError) as exc:
+            raise ValueError(f"chart fmt is not a valid format string: {exc}") from exc
+        return self
+
+
 class Scene(_Strict):
     kind: VisualKind
     query: str | None = Field(None, description="Search text for wikimedia / pexels_* kinds")
@@ -40,8 +67,15 @@ class Scene(_Strict):
     text: str | None = Field(None, description="Text shown for kind=text_card (also the fallback card text)")
     caption: str | None = Field(None, description="Free-form note. Not rendered; kept in the credits sidecar")
     duration_weight: float = Field(1.0, gt=0, le=100, description="Relative share of the section's narration time")
+    cue: str | None = Field(
+        None,
+        description="Phrase from this section's narration. The scene starts when the voice says it "
+                    "(so a stat card never shows before it is spoken). Scenes without a cue share the time "
+                    "between neighbouring cues by duration_weight.",
+    )
+    chart: ChartSpec | None = Field(None, description="Data for kind=chart")
 
-    @field_validator("query", "url", "text", "caption")
+    @field_validator("query", "url", "text", "caption", "cue")
     @classmethod
     def _blank_to_none(cls, v: str | None) -> str | None:
         if v is None:
@@ -57,12 +91,14 @@ class Scene(_Strict):
             raise ValueError("kind 'url' requires 'url'")
         if self.kind is VisualKind.TEXT_CARD and not self.text:
             raise ValueError("kind 'text_card' requires 'text'")
+        if self.kind is VisualKind.CHART and self.chart is None:
+            raise ValueError("kind 'chart' requires 'chart'")
         return self
 
     @property
     def fallback_text(self) -> str:
         """Text for the text-card used when asset retrieval fails."""
-        return self.text or self.caption or self.query or ""
+        return self.text or self.caption or self.query or (self.chart.title if self.chart else "")
 
 
 class Section(_Strict):
@@ -77,6 +113,14 @@ class Section(_Strict):
         if not v:
             raise ValueError("narration must not be empty")
         return v
+
+    @model_validator(mode="after")
+    def _cues_exist_in_narration(self) -> "Section":
+        norm = _norm_words(self.narration)
+        for sc in self.scenes:
+            if sc.cue and _find_phrase(norm, _norm_words(sc.cue)) is None:
+                raise ValueError(f"scene cue not found in the section narration: '{sc.cue}'")
+        return self
 
     @property
     def word_count(self) -> int:
@@ -110,6 +154,27 @@ class ProductionPlan(_Strict):
     @property
     def narration(self) -> str:
         return "\n\n".join(s.narration for s in self.sections)
+
+
+def _norm_words(text: str) -> list[str]:
+    """Lower-case words with surrounding punctuation stripped (for cue matching)."""
+    out = []
+    for w in text.split():
+        w = w.strip(".,;:!?\"'()[]{}\u2014\u2013-").lower()
+        if w:
+            out.append(w)
+    return out
+
+
+def _find_phrase(words: list[str], phrase: list[str]) -> int | None:
+    """Index of the first word of ``phrase`` inside ``words`` (None if absent)."""
+    n = len(phrase)
+    if n == 0:
+        return None
+    for i in range(len(words) - n + 1):
+        if words[i:i + n] == phrase:
+            return i
+    return None
 
 
 def estimate_duration(word_count: int, wpm: int = WORDS_PER_MINUTE) -> float:

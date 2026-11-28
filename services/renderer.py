@@ -23,6 +23,7 @@ Architecture (Layers A / B / C):
   └─ Layer C: AI motion clips (ai_motion.py) — optional enhancement
 """
 
+import logging
 import subprocess
 import tempfile
 from pathlib import Path
@@ -30,6 +31,8 @@ from typing import Optional, List, Tuple
 # pyrefly: ignore [missing-import]
 from PIL import Image, ImageDraw, ImageFont
 from config import OUTPUT_DIR
+
+logger = logging.getLogger(__name__)
 
 # ─── Master constants ─────────────────────────────────────────────────────────
 FPS    = 30          # LOCKED — never change per-call, use this everywhere
@@ -400,6 +403,7 @@ def build_scene_clip(
     ai_clip_path: Optional[Path] = None,
     width: int = W,
     height: int = H,
+    motion: Optional[str] = None,
 ) -> None:
     """
     Builds a single scene clip, either from:
@@ -413,7 +417,17 @@ def build_scene_clip(
         _normalize_clip(ai_clip_path, output_path, duration, fps, width=width, height=height)
         return
 
-    # Layer A: deterministic Ken Burns effect
+    # Layer A: sub-pixel Ken Burns (services/motion.py). ffmpeg's zoompan snaps to whole source pixels,
+    # which makes slow zooms/pans wobble and text shimmer; keep it only as a fallback.
+    try:
+        from services.motion import LEGACY_EFFECTS, render_still_clip
+
+        name = motion or LEGACY_EFFECTS.get(getattr(effect_fn, "__name__", "").lstrip("_"), "zoom_in")
+        render_still_clip(img_path, duration, output_path, name, fps, width, height)
+        return
+    except Exception as exc:  # noqa: BLE001
+        logger.warning(f"[Renderer] smooth motion failed for {img_path.name}, using zoompan: {exc}")
+
     if effect_fn is None:
         effect_fn = _zoom_in  # safe deterministic default
 
@@ -602,6 +616,7 @@ async def render_video(
     subtitle_lines: Optional[List[Tuple[str, float, float]]] = None,
     bgm_path: Optional[Path] = None,
     aspect_ratio: str = "9:16",
+    motions: Optional[List[Optional[str]]] = None,
 ) -> Path:
     """
     Main render entry-point for the hybrid pipeline.
@@ -631,7 +646,8 @@ async def render_video(
             ai_clip = (ai_clip_paths[i] if ai_clip_paths and i < len(ai_clip_paths) else None)
             clip_path = tmp / f"clip_{i:02d}.mp4"
             try:
-                build_scene_clip(img_path, duration, clip_path, effect_fn=effect_fn, fps=fps, ai_clip_path=ai_clip, width=width, height=height)
+                motion = motions[i] if motions and i < len(motions) else None
+                build_scene_clip(img_path, duration, clip_path, effect_fn=effect_fn, fps=fps, ai_clip_path=ai_clip, width=width, height=height, motion=motion)
             except Exception as exc:
                 logger.warning(f"[Renderer] Scene {i} ({img_path.name}) failed, using fallback frame: {exc}")
                 from services.renderer import create_fallback_frame

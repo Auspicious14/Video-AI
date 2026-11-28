@@ -24,12 +24,19 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from config import OUTPUT_DIR
-from services.plan_mode.schema import ProductionPlan, Scene, VisualKind, split_durations
+from services.plan_mode.schema import (
+    ProductionPlan, Scene, Section, VisualKind, _find_phrase, _norm_words, split_durations,
+)
 
 logger = logging.getLogger(__name__)
 
 # render_video() hard-codes 0.4s xfade between scenes (see renderer.render_video).
 TRANSITION_SECONDS = 0.4
+# A scene with a `cue` starts this long after the estimated moment the voice reaches the cue
+# phrase. The crossfade needs TRANSITION_SECONDS to complete, and the estimate can be off by a
+# few tenths of a second, so lean late: a card should never appear before it is spoken.
+CUE_LAG_SECONDS = 0.35
+MIN_SCENE_SECONDS = 1.5
 VIDEO_SUFFIXES = {".mp4", ".mov", ".webm", ".mkv", ".m4v"}
 
 
@@ -122,6 +129,12 @@ async def resolve_scene(
         _text_card(scene.text or "", card_path, width, height)
         return ResolvedScene(card_path, False, "text_card", section_title, scene)
 
+    if scene.kind is VisualKind.CHART:
+        # Real clip is rendered once the scene's duration is known (after TTS). Until then, and if
+        # chart rendering fails, the chart title stands in as a text card.
+        _text_card(scene.fallback_text, card_path, width, height)
+        return ResolvedScene(card_path, False, "chart_pending", section_title, scene)
+
     try:
         from services.ai.media.asset import MediaAsset
         from services.ai.media.asset_types import AssetKind
@@ -196,37 +209,111 @@ def _concat_audio(parts: list[Path], dest: Path) -> Path:
     return dest
 
 
-def build_subtitle_lines(
-    narration: str, start: float, duration: float, words_per_card: int = 7
-) -> list[tuple[str, float, float]]:
-    """Timed subtitle cards for one section, offset to its place in the full audio.
+def word_times(narration: str, start: float, duration: float) -> list[tuple[str, float, float]]:
+    """Estimated (word, start, end) for every whitespace-separated token of one section.
 
-    Cards are sized by character count (same approach as the studio pipeline's
-    _build_subtitle_lines) so short and long cards don't drift from the voice.
+    Time is spread by character count, with extra weight after sentence/clause punctuation
+    because the voice pauses there. Same estimator drives subtitles and scene cues, so a card
+    that is cued to a phrase lines up with the subtitle that shows that phrase.
     """
-    words = narration.split()
-    if not words or duration <= 0:
+    tokens = narration.split()
+    if not tokens or duration <= 0:
         return []
-    cards = [" ".join(words[i:i + words_per_card]) for i in range(0, len(words), words_per_card)]
-    weights = [max(1, len(c)) for c in cards]
+    weights = []
+    for tok in tokens:
+        w = max(1, len(tok)) + 1  # +1: inter-word gap
+        if tok[-1] in ".?!":
+            w += 9
+        elif tok[-1] in ",;:":
+            w += 4
+        elif tok in ("\u2014", "\u2013", "-"):
+            w = 4
+        weights.append(w)
     total = sum(weights)
     out, cursor = [], start
-    for text, w in zip(cards, weights):
+    for tok, w in zip(tokens, weights):
         d = duration * w / total
-        out.append((text, round(cursor, 3), round(cursor + d, 3)))
+        out.append((tok, cursor, cursor + d))
         cursor += d
     return out
 
 
-def scene_clip_durations(section_seconds: list[float], section_weights: list[list[float]]) -> list[float]:
+def build_subtitle_lines(
+    narration: str, start: float, duration: float, words_per_card: int = 7
+) -> list[tuple[str, float, float]]:
+    """Timed subtitle cards for one section, offset to its place in the full audio."""
+    wt = word_times(narration, start, duration)
+    if not wt:
+        return []
+    groups = [wt[i:i + words_per_card] for i in range(0, len(wt), words_per_card)]
+    out = []
+    for gi, g in enumerate(groups):
+        t0 = g[0][1]
+        t1 = groups[gi + 1][0][1] if gi + 1 < len(groups) else start + duration
+        out.append((" ".join(w for w, _, _ in g), round(t0, 3), round(t1, 3)))
+    return out
+
+
+def section_scene_durations(section: Section, secs: float) -> list[float]:
+    """Per-scene narration time for one section, honouring `cue` anchors.
+
+    Scene 0 always starts with the section. A later scene with a `cue` starts when the voice reaches
+    that phrase (plus CUE_LAG_SECONDS). The time between two anchors is shared by the anchor scene and
+    the cue-less scenes after it, by duration_weight. With no cues this equals the old weight split.
+    """
+    scenes = section.scenes
+    n = len(scenes)
+    wt = word_times(section.narration, 0.0, secs)
+    raw_idx = [i for i, (tok, _, _) in enumerate(wt) if _norm_words(tok)]
+    norm = [_norm_words(wt[i][0])[0] for i in raw_idx]
+
+    anchors: dict[int, float] = {0: 0.0}
+    prev_t = 0.0
+    for j in range(1, n):
+        cue = scenes[j].cue
+        if not cue:
+            continue
+        pos = _find_phrase(norm, _norm_words(cue))
+        if pos is None:  # schema validation prevents this; stay safe anyway
+            continue
+        t = wt[raw_idx[pos]][1] + CUE_LAG_SECONDS
+        t = max(t, prev_t + MIN_SCENE_SECONDS)
+        t = min(t, secs - MIN_SCENE_SECONDS * (n - j))
+        if t <= prev_t:
+            continue
+        anchors[j] = t
+        prev_t = t
+
+    order = sorted(anchors)
+    durations = [0.0] * n
+    for k, a in enumerate(order):
+        b = order[k + 1] if k + 1 < len(order) else n
+        span_end = anchors[order[k + 1]] if k + 1 < len(order) else secs
+        parts = split_durations(span_end - anchors[a], [scenes[x].duration_weight for x in range(a, b)])
+        for x, d in zip(range(a, b), parts):
+            durations[x] = d
+    return durations
+
+
+def scene_clip_durations(section_scene_secs: list[list[float]]) -> list[float]:
     """Per-scene clip lengths to hand to render_video, flattened across sections.
 
     render_video overlaps consecutive clips by TRANSITION_SECONDS (xfade). Adding
     that overlap to every clip but the last makes each scene *start* exactly where
     its narration share starts and the video end exactly at the audio end.
     """
-    shares = [d for secs, ws in zip(section_seconds, section_weights) for d in split_durations(secs, ws)]
+    shares = [d for secs in section_scene_secs for d in secs]
     return [round(s + (TRANSITION_SECONDS if i < len(shares) - 1 else 0.0), 3) for i, s in enumerate(shares)]
+
+
+def pick_motion(rs: "ResolvedScene", index: int) -> str | None:
+    """Motion for still images (None for video clips). Text cards barely move so the text stays crisp."""
+    if rs.is_video:
+        return None
+    if rs.source in ("text_card", "fallback", "chart_pending"):
+        return "card"
+    cycle = ["zoom_in", "pan_right", "zoom_out", "pan_left", "tilt_down"]
+    return cycle[index % len(cycle)]
 
 
 # ── Orchestration ────────────────────────────────────────────────────────────
@@ -288,7 +375,22 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
     total = sum(section_secs)
 
     # 3. Timeline + subtitles
-    durations = scene_clip_durations(section_secs, [[sc.duration_weight for sc in s.scenes] for s in plan.sections])
+    scene_secs = [section_scene_durations(sec, secs) for sec, secs in zip(plan.sections, section_secs)]
+    durations = scene_clip_durations(scene_secs)
+
+    # Charts need their exact on-screen duration, which is only known now.
+    from services.motion import render_chart_clip
+
+    for i, (rs, dur) in enumerate(zip(resolved, durations)):
+        if rs.scene.kind is not VisualKind.CHART:
+            continue
+        try:
+            clip = work_dir / f"chart_{i:03d}.mp4"
+            await asyncio.to_thread(render_chart_clip, rs.scene.chart, dur, clip, 30, width, height)
+            rs.path, rs.is_video, rs.source = clip, True, "chart"
+        except Exception as exc:  # noqa: BLE001 - keep the title card rather than abort the render
+            warnings.append(f"scene {i} chart failed, using its title card: {exc}")
+
     subtitle_lines: list[tuple[str, float, float]] = []
     if plan.subtitles:
         cursor = 0.0
@@ -307,6 +409,7 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
         subtitle_lines=subtitle_lines,
         bgm_path=music_path,
         aspect_ratio=plan.aspect_ratio,
+        motions=[pick_motion(r, i) for i, r in enumerate(resolved)],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(video), str(out_path))
