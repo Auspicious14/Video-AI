@@ -20,7 +20,7 @@ BRAND_BG = (22, 23, 28)
 BRAND_BLUE = (79, 140, 255)
 WHITE = (255, 255, 255)
 
-MUSIC_LEVEL = 0.20          # linear gain on the bed before ducking (about -14 dB); tune by ear
+MUSIC_LEVEL = 0.12          # linear gain on the bed before ducking (about -18 dB); tune by ear
 END_CARD_FADE_SECONDS = 0.6
 THUMB_SIZE = (1280, 720)
 MIN_CHAPTER_SECONDS = 10.0  # YouTube ignores chapters shorter than 10 s
@@ -57,7 +57,7 @@ def audio_filter_graph(total: float, tail: float, music: bool) -> str:
         f"[1:a]aresample=44100,aformat=channel_layouts=stereo,aloop=loop=-1:size=2147483647,"
         f"atrim=0:{full:.3f},afade=t=in:st=0:d=2,afade=t=out:st={fade_out_start:.3f}:d=2,"
         f"volume={MUSIC_LEVEL}[m];"
-        f"[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=500[duck];"
+        f"[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=1800[duck];"
         f"[n][duck]amix=inputs=2:duration=first:normalize=0[out]"
     )
 
