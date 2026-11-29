@@ -106,3 +106,32 @@ def test_thumbnails_and_end_card(tmp_path):
     assert len(thumbs) == 3 and all(PIL.open(t).size == (1280, 720) for t in thumbs)
     card = pk.make_end_card(logo, tmp_path / "e.png", 640, 360)
     assert PIL.open(card).size == (640, 360)
+
+
+def test_news_card_renders_without_network(tmp_path):
+    pytest.importorskip("PIL.Image")
+    from services.plan_mode import news
+
+    art = news.Article(url="https://www.example.com/a", headline="Prices surge as AI demand grows",
+                       outlet="Example News", date="1 Jan 2026", highlight="surge")
+    assert art.domain == "example.com"
+    out = news.render_card(art, tmp_path / "n.png", 960, 540)
+    from PIL import Image
+
+    assert Image.open(out).size == (960, 540)
+
+
+def test_news_meta_parsing():
+    from services.plan_mode import news
+
+    page = '<meta property="og:title" content="Hello &amp; world"><meta content="Site" property="og:site_name">'
+    assert news._meta(page, "og:title") == "Hello & world"
+    assert news._meta(page, "og:site_name") == "Site"
+
+
+def test_photo_thumbnails(tmp_path):
+    PIL = pytest.importorskip("PIL.Image")
+    photo = tmp_path / "p.jpg"
+    PIL.new("RGB", (1600, 900), (90, 120, 160)).save(photo)
+    outs = pk.make_thumbnails("AI OUTBID\nYOU", photo, None, tmp_path, "ep", inset=photo, stat="$149 → $239")
+    assert [p.name for p in outs] == ["ep_thumb_A.png", "ep_thumb_B.png", "ep_thumb_C.png"]

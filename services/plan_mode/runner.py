@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from config import OUTPUT_DIR
-from services.plan_mode import packaging
+from services.plan_mode import news, packaging
 from services.plan_mode.schema import (
     ProductionPlan, Scene, Section, VisualKind, _find_phrase, _norm_words, split_durations,
 )
@@ -136,6 +136,24 @@ async def resolve_scene(
         _text_card(scene.fallback_text, card_path, width, height)
         return ResolvedScene(card_path, False, "chart_pending", section_title, scene)
 
+    if scene.kind is VisualKind.NEWS:
+        try:
+            art = await asyncio.to_thread(news.enrich, news.Article(
+                url=scene.news.url, headline=scene.news.headline, outlet=scene.news.outlet,
+                date=scene.news.date, image_url=scene.news.image_url, highlight=scene.news.highlight))
+            if not art.headline:
+                raise RuntimeError("no headline from the plan or the page")
+            lead = await asyncio.to_thread(news.fetch_image, art.image_url, work_dir / f"news_{index:03d}.img")
+            news.render_card(art, work_dir / f"news_{index:03d}.png", width, height, lead)
+            credit = {"provider": "news", "url": art.url, "title": art.headline, "author": art.outlet,
+                      "image": art.image_url if lead else ""}
+            return ResolvedScene(work_dir / f"news_{index:03d}.png", False, "news", section_title, scene, credit)
+        except Exception as exc:  # noqa: BLE001
+            msg = f"scene {index} (news) fell back to a text card: {exc}"
+            logger.warning(msg)
+            _text_card(scene.fallback_text or section_title, card_path, width, height)
+            return ResolvedScene(card_path, False, "fallback", section_title, scene, warning=msg)
+
     try:
         from services.ai.media.asset import MediaAsset
         from services.ai.media.asset_types import AssetKind
@@ -187,6 +205,28 @@ async def resolve_scene(
         logger.warning(msg)
         _text_card(scene.fallback_text or section_title, card_path, width, height)
         return ResolvedScene(card_path, False, "fallback", section_title, scene, warning=msg)
+
+
+async def fetch_image_ref(ref: str, dest: Path, plan_dir: Path) -> Path | None:
+    """Resolve a thumbnail image reference: local path, http(s) URL, or 'wikimedia:<query>'."""
+    if not ref:
+        return None
+    try:
+        if ref.startswith("wikimedia:"):
+            from services.ai.media.providers.wikimedia import WikimediaProvider
+
+            cands = await WikimediaProvider().search(_intent(ref.split(":", 1)[1].strip(), False), limit=8)
+            asset = _pick(cands, set(), False)
+            if asset is None:
+                return None
+            path = await _download(asset)
+            return path if _image_ok(path) else None
+        if ref.startswith(("http://", "https://")):
+            return await asyncio.to_thread(news.fetch_image, ref, dest)
+        return packaging.find_local(ref, plan_dir)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("thumbnail image %s unavailable: %s", ref, exc)
+        return None
 
 
 # ── Audio ────────────────────────────────────────────────────────────────────
@@ -437,17 +477,15 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
 
     # 5. Packaging: thumbnails, chapters, upload-ready metadata
     thumbs: list[Path] = []
-    if plan.thumbnail_text:
+    if plan.thumbnail_text or plan.thumbnail_image:
         try:
-            bg = None
-            for r in resolved:
-                if r.source in ("text_card", "fallback", "chart_pending", "chart", "end_card"):
-                    continue
-                bg = packaging.extract_frame(r.path, work_dir / "thumb_bg.png") if r.is_video else r.path
-                if bg:
-                    break
+            hero = await fetch_image_ref(plan.thumbnail_image, work_dir / "thumb_hero.img", plan_dir)
+            inset = await fetch_image_ref(plan.thumbnail_inset, work_dir / "thumb_inset.img", plan_dir)
+            if plan.thumbnail_image and hero is None:
+                warnings.append(f"thumbnail photo unavailable, using the graphic style: {plan.thumbnail_image}")
             thumbs = packaging.make_thumbnails(
-                plan.thumbnail_text, bg, logo_path, out_path.parent, out_path.stem, icon=plan.thumbnail_icon)
+                plan.thumbnail_text, hero, logo_path, out_path.parent, out_path.stem,
+                icon=plan.thumbnail_icon, inset=inset, stat=plan.thumbnail_stat)
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"thumbnails failed: {exc}")
 

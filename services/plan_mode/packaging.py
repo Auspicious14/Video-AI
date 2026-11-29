@@ -298,8 +298,8 @@ def _text_block(draw, lines, font, size, x, y, align="left", W=0, highlight=True
     return lh * len(lines)
 
 
-def make_thumbnails(text: str, background: Path | None, logo: Path | None, out_dir: Path, stem: str,
-                    icon: str = "") -> list[Path]:
+def _icon_thumbnails(text: str, background: Path | None, logo: Path | None, out_dir: Path, stem: str,
+                     icon: str = "") -> list[Path]:
     """Three high-contrast 1280x720 variants for Test & Compare. Big 2-line text (last line yellow), a bold
     icon with a price/question badge, and the logo ring mark in the same bottom-right corner every time."""
     from PIL import Image, ImageDraw, ImageEnhance
@@ -381,6 +381,188 @@ def make_thumbnails(text: str, background: Path | None, logo: Path | None, out_d
             d.text(((W - tw) / 2, yy), line, font=font, fill=WHITE, stroke_width=10, stroke_fill=(0, 0, 0))
     save(base, "C")
     return outputs
+
+
+# ── Photo thumbnails: the "Second Order" look ────────────────────────────────
+# A real, colour-graded photo of the thing the viewer owns (the effect), the cause shown inside the
+# channel's broken ring (the logo motif), a blue arc pointing from cause to effect, one hard number
+# on a price-tag chip, and at most three words. The ring is what makes it recognisably ours.
+
+def _grade(photo, W, H):
+    from PIL import Image, ImageEnhance
+
+    img = _cover(photo.convert("RGB"), (W, H))
+    img = ImageEnhance.Color(img).enhance(0.85)
+    img = ImageEnhance.Contrast(img).enhance(1.25)
+    img = ImageEnhance.Brightness(img).enhance(0.78).convert("RGBA")
+    img.alpha_composite(Image.new("RGBA", (W, H), (10, 30, 80, 55)))  # cool, cinematic cast
+    return img
+
+
+def _side_shade(W, H, from_left=True, strength=235, reach=0.62):
+    import numpy as np
+    from PIL import Image
+
+    x = np.linspace(0, 1, W) if from_left else np.linspace(1, 0, W)
+    a = np.clip(1 - x / reach, 0, 1) ** 1.4 * strength
+    arr = np.zeros((H, W, 4), dtype="uint8")
+    arr[..., :3] = (8, 9, 14)
+    arr[..., 3] = a[None, :].astype("uint8")
+    return Image.fromarray(arr, "RGBA")
+
+
+def _ring_inset(photo, d: int):
+    """Circular crop of the cause photo inside the logo's broken ring (white arc + blue arc)."""
+    from PIL import Image, ImageDraw
+
+    S = 2
+    D = d * S
+    pad = int(D * 0.24)
+    out = Image.new("RGBA", (D + 2 * pad, D + 2 * pad), (0, 0, 0, 0))
+    c = _cover(photo.convert("RGB"), (D, D)).convert("RGBA")
+    mask = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, D - 1, D - 1), fill=255)
+    out.paste(c, (pad, pad), mask)
+    dr = ImageDraw.Draw(out)
+    w = int(D * 0.055)
+    box1 = (pad - w * 1.4, pad - w * 1.4, pad + D + w * 1.4, pad + D + w * 1.4)
+    dr.arc(box1, 100, 330, fill=WHITE, width=w)                    # white arc, like the logo
+    box2 = (pad - w * 3.2, pad - w * 3.2, pad + D + w * 3.2, pad + D + w * 3.2)
+    dr.arc(box2, 290, 20, fill=BRAND_BLUE, width=w)               # outer blue arc
+    for ang in (100, 330):                                         # round caps
+        import math
+        r = (box1[2] - box1[0]) / 2 - w / 2
+        cx, cy = out.width / 2, out.height / 2
+        x, y = cx + r * math.cos(math.radians(ang)), cy + r * math.sin(math.radians(ang))
+        dr.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=WHITE)
+    return out.resize((out.width // S, out.height // S), Image.LANCZOS)
+
+
+def _arc_arrow(img, start, end, bend=0.35, width=14, colour=BRAND_BLUE):
+    """Curved arrow from start to end (quadratic Bezier) with a solid head."""
+    import math
+    from PIL import ImageDraw
+
+    (x0, y0), (x1, y1) = start, end
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    nx, ny = -(y1 - y0), (x1 - x0)
+    cx, cy = mx + nx * bend, my + ny * bend
+    pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1,
+            (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1) for t in [i / 40 for i in range(37)]]
+    d = ImageDraw.Draw(img)
+    d.line(pts, fill=(0, 0, 0, 160), width=width + 8, joint="curve")
+    d.line(pts, fill=colour, width=width, joint="curve")
+    (ax, ay), (bx, by) = pts[-2], pts[-1]
+    ang = math.atan2(by - ay, bx - ax)
+    L = width * 3.2
+    tip = (bx + math.cos(ang) * L * 0.9, by + math.sin(ang) * L * 0.9)
+    left = (bx + math.cos(ang + 2.4) * L * 0.6, by + math.sin(ang + 2.4) * L * 0.6)
+    right = (bx + math.cos(ang - 2.4) * L * 0.6, by + math.sin(ang - 2.4) * L * 0.6)
+    d.polygon([tip, left, right], fill=colour)
+
+
+def _stat_chip(img, text, x, y, size=78, colour=None):
+    """Price-tag chip: red rounded label with a punched hole, white bold number."""
+    from PIL import ImageDraw
+
+    colour = colour or RED
+    d = ImageDraw.Draw(img)
+    f = _font(size)
+    tw = d.textlength(text, font=f)
+    h = int(size * 1.45)
+    hole = int(h * 0.42)
+    box = (x, y, x + tw + hole + size * 0.9, y + h)
+    d.rounded_rectangle((box[0] + 6, box[1] + 9, box[2] + 6, box[3] + 9), radius=h // 4, fill=(0, 0, 0, 150))
+    d.rounded_rectangle(box, radius=h // 4, fill=colour, outline=WHITE, width=5)
+    cx, cy = x + hole * 0.75, y + h / 2
+    d.ellipse((cx - hole * 0.22, cy - hole * 0.22, cx + hole * 0.22, cy + hole * 0.22), fill=WHITE)
+    d.text((x + hole + size * 0.35, y + (h - size * 1.18) / 2), text, font=f, fill=WHITE)
+    return box
+
+
+def _photo_thumbnails(lines, hero, inset, stat, mark, out_dir, stem):
+    from PIL import Image, ImageDraw
+
+    W, H = THUMB_SIZE
+    photo = Image.open(hero)
+    cause = Image.open(inset) if inset else None
+    outs: list[Path] = []
+
+    def finish(img, tag, corner_mark=True):
+        if corner_mark and mark is not None:
+            mh = 84
+            m = mark.resize((int(mark.width * mh / mark.height), mh), Image.LANCZOS)
+            img.alpha_composite(m, (W - m.width - 30, H - mh - 26))
+        p = out_dir / f"{stem}_thumb_{tag}.png"
+        img.convert("RGB").save(p)
+        outs.append(p)
+
+    # A — photo, text left, stat chip under it, ring (cause) top-right with arrow down to the subject
+    img = _grade(photo, W, H)
+    img.alpha_composite(_side_shade(W, H, True, 240, 0.66))
+    d = ImageDraw.Draw(img)
+    font, size = _fit_lines(d, lines, int(W * 0.50), int(H * 0.52), 210)
+    block = int(size * 1.08 * len(lines))
+    top = 70 if stat else (H - block) / 2
+    _text_block(d, lines, font, size, 52, top)
+    if stat:
+        _stat_chip(img, stat, 52, int(top + block + 26), size=70)
+    if cause is not None:
+        ring = _ring_inset(cause, 250)
+        rx, ry = W - ring.width - 20, 6
+        img.alpha_composite(ring, (rx, ry))
+        _arc_arrow(img, (rx + ring.width * 0.22, ry + ring.height * 0.86), (W * 0.66, H * 0.70), bend=-0.25)
+    finish(img, "A", corner_mark=cause is None)
+
+    # B — no words: photo, one giant number, ring
+    img = _grade(photo, W, H)
+    img.alpha_composite(_side_shade(W, H, True, 200, 0.55))
+    if stat:
+        _stat_chip(img, stat, 48, H - 250, size=118)
+    else:
+        d = ImageDraw.Draw(img)
+        font, size = _fit_lines(d, lines, int(W * 0.6), int(H * 0.4), 200)
+        _text_block(d, lines, font, size, 52, H - size * 1.08 * len(lines) - 50)
+    if cause is not None:
+        ring = _ring_inset(cause, 300)
+        img.alpha_composite(ring, (W - ring.width - 10, 0))
+    finish(img, "B", corner_mark=cause is None)
+
+    # C — cause → effect split: cause in the ring on the left, effect photo on the right, text along the bottom
+    img = Image.new("RGBA", (W, H), (12, 13, 20, 255))
+    right = _grade(photo, int(W * 0.66), H)
+    fade = Image.linear_gradient("L").rotate(90, expand=True).resize(right.size)  # left edge transparent
+    fade = fade.transpose(Image.FLIP_LEFT_RIGHT).point(lambda v: min(255, int(v * 2.4)))
+    right.putalpha(fade)
+    img.alpha_composite(right, (W - right.width, 0))
+    img.alpha_composite(_side_shade(W, H, True, 255, 0.50))
+    if cause is not None:
+        ring = _ring_inset(cause, 330)
+        img.alpha_composite(ring, (30, 40))
+        _arc_arrow(img, (30 + ring.width * 0.92, 40 + ring.height * 0.30), (W * 0.62, H * 0.34), bend=-0.22, width=18)
+    d = ImageDraw.Draw(img)
+    font, size = _fit_lines(d, [" ".join(lines)], int(W * 0.86), int(H * 0.22), 150)
+    _text_block(d, [" ".join(lines)], font, size, 52, H - size * 1.08 - 44, highlight=False)
+    if stat:
+        _stat_chip(img, stat, int(W * 0.53), int(H * 0.54), size=62)
+    finish(img, "C", corner_mark=cause is None)
+    return outs
+
+
+def make_thumbnails(text: str, background: Path | None, logo: Path | None, out_dir: Path, stem: str,
+                    icon: str = "", inset: Path | None = None, stat: str = "") -> list[Path]:
+    """Three variants for Test & Compare. With a real photo: the Second Order photo look. Without one:
+    the graphic look (drawn icon + glow)."""
+    lines = [ln.strip().upper() for ln in text.replace("\\n", "\n").split("\n") if ln.strip()] or ["SECOND ORDER"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if background and background.exists():
+        try:
+            mark = logo_mark(logo) if logo and logo.exists() else None
+            return _photo_thumbnails(lines, background, inset if inset and inset.exists() else None,
+                                     stat, mark, out_dir, stem)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("photo thumbnail failed (%s); using the graphic style", exc)
+    return _icon_thumbnails(text, None, logo, out_dir, stem, icon=icon)
 
 
 def extract_frame(video: Path, out_png: Path, at: float = 1.0) -> Path | None:

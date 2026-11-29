@@ -48,6 +48,18 @@
           }
         },
         {
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html",
+            "headline": "SSD prices explode by 303 % in a year as AI fuels NAND flash shortage",
+            "outlet": "Notebookcheck",
+            "date": "25 Oct 2026",
+            "highlight": "303 %"
+          },
+          "cue": "That is according to a price report"
+        },
+        {
           "kind": "text_card",
           "text": "Contract price,\nnot shop price",
           "cue": "it is a contract price",
@@ -169,10 +181,16 @@
           "duration_weight": 1.6
         },
         {
-          "kind": "text_card",
-          "text": "Sandisk to double enterprise NAND price\nNomura, Q1 2026",
-          "cue": "Earlier in the year",
-          "duration_weight": 1.6
+          "kind": "news",
+          "duration_weight": 1.8,
+          "news": {
+            "url": "https://www.tomshardware.com/pc-components/ssds/sandisk-to-double-price-of-3d-nand-for-enterprise-ssds-in-q1-2026-hyperscalers-to-pay-top-dollar-for-storage-as-ai-continues-to-roll",
+            "headline": "SanDisk to double price of 3D NAND for enterprise SSDs in Q1 2026 — hyperscalers to pay top dollar for storage as AI continues to roll",
+            "outlet": "Tom's Hardware",
+            "date": "9 Jan 2026",
+            "highlight": "double price"
+          },
+          "cue": "Earlier in the year"
         }
       ]
     },
@@ -263,9 +281,12 @@
       ]
     }
   ],
-  "thumbnail_text": "SSD PRICES\nSURGE",
+  "thumbnail_text": "YOUR SSD\nIS NEXT",
   "logo": "assets/brand/second_order_overlay.png",
   "end_card": "assets/brand/second_order_overlay.png",
   "end_card_seconds": 3.0,
-  "thumbnail_icon": "ssd"
+  "thumbnail_icon": "ssd",
+  "thumbnail_stat": "+303%",
+  "thumbnail_image": "wikimedia:M.2 NVMe solid-state drive",
+  "thumbnail_inset": "wikimedia:data center server racks"
 }

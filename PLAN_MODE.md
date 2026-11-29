@@ -136,3 +136,15 @@ and ducks under the voice). Paths resolve against the plan's folder, its parent,
 A render writes next to the video: `<out>.youtube.json` (title, description with chapters, sources and credits,
 tags, category), `<out>.description.txt`, three thumbnails `<out>_thumb_A/B/C.png`, and `<out>.credits.json`.
 Tune the music level with `MUSIC_LEVEL` in `services/plan_mode/packaging.py`.
+
+## Real-world visuals
+
+- `{"kind": "news", "news": {"url", "headline", "outlet", "date", "highlight"}}` renders a real article as a paper
+  card: outlet, date, headline (with `highlight` words marked), the page's lead image, and the domain. The live
+  page's og:title/og:image are used when reachable; headlines are never invented.
+- `wikimedia` scenes pull real photos from Wikimedia Commons (credited in the description).
+- Thumbnails: `thumbnail_image` (the effect) and `thumbnail_inset` (the cause, shown inside the Second Order
+  ring) accept a path, URL or `wikimedia:<query>`; `thumbnail_stat` is the price-tag number. Without a photo the
+  graphic style (`thumbnail_icon`) is used.
+- `.github/workflows/preview.yml` builds these for every plan on GitHub's servers and commits them to the
+  `previews` branch, so they can be checked from a phone.

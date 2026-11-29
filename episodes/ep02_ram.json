@@ -48,6 +48,18 @@
           }
         },
         {
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html",
+            "headline": "Samsung warns of memory shortages driving industry-wide price surge in 2026",
+            "outlet": "Network World",
+            "date": "7 Jan 2026",
+            "highlight": "price surge"
+          },
+          "cue": "And that was only the start"
+        },
+        {
           "kind": "text_card",
           "text": "PC memory contract prices\nQ1 2026: more than doubled",
           "cue": "contract prices for PC memory",
@@ -83,8 +95,8 @@
       "narration": "Almost all of the world's memory comes from three companies: Samsung, SK hynix and Micron. When they change what they build, everyone feels it. And in the last two years, they have changed what they build. The most profitable product in the industry is no longer the memory in your laptop. It is the memory inside AI accelerators.",
       "scenes": [
         {
-          "kind": "pexels_video",
-          "query": "semiconductor factory clean room",
+          "kind": "wikimedia",
+          "query": "SK hynix headquarters",
           "duration_weight": 2
         },
         {
@@ -100,8 +112,8 @@
       "narration": "That memory is called high bandwidth memory, or HBM. It is made of ordinary DRAM chips, stacked on top of each other and packed right next to the processor. Here is the catch. HBM uses more of the factory's silicon than regular memory does. So every wafer turned into HBM is a wafer that does not become a stick of RAM. The same factories, the same machines, a different customer. And the AI customers pay more. Building a new memory factory takes years and billions of dollars, so supply cannot simply grow to meet demand.",
       "scenes": [
         {
-          "kind": "pexels_video",
-          "query": "data center server racks",
+          "kind": "wikimedia",
+          "query": "High Bandwidth Memory HBM",
           "duration_weight": 2
         },
         {
@@ -123,9 +135,15 @@
       "narration": "The numbers show how fast this moved. Bloomberg reports that spot prices for some DRAM jumped nearly seven hundred percent in a year. SK hynix told investors that its memory capacity was essentially sold out for 2026. And Micron, one of the three, has stepped out of the consumer memory market and retired its Crucial brand to focus on enterprise and AI customers. When one of three suppliers leaves a market, the shortage is not temporary. It is structural.",
       "scenes": [
         {
-          "kind": "text_card",
-          "text": "DRAM spot prices\nup nearly 700% in some cases\nBloomberg",
-          "duration_weight": 2
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage/",
+            "headline": "Why the AI Boom Will Make Phones, Cars and Electronics More Expensive",
+            "outlet": "Bloomberg",
+            "date": "",
+            "highlight": "More Expensive"
+          }
         },
         {
           "kind": "text_card",
@@ -175,8 +193,8 @@
       "narration": "This is the second-order effect, and it reaches well beyond PC builders. Phones need memory. Consoles need memory. Handheld gaming PCs need memory. Valve said its Steam Deck was out of stock because of memory and storage shortages. Budget phones suffer most, because memory is a much bigger share of their cost. In an earlier Second Order video, we covered one result: in Africa, sales of phones under one hundred dollars fell by a third in a single quarter, according to Omdia. AI did not set out to make your next gadget more expensive. It simply outbid you.",
       "scenes": [
         {
-          "kind": "pexels_video",
-          "query": "smartphone shop display",
+          "kind": "wikimedia",
+          "query": "Steam Deck handheld",
           "duration_weight": 2
         },
         {
@@ -252,9 +270,12 @@
       ]
     }
   ],
-  "thumbnail_text": "RAM PRICES\nDOUBLED",
+  "thumbnail_text": "AI OUTBID\nYOU",
   "logo": "assets/brand/second_order_overlay.png",
   "end_card": "assets/brand/second_order_overlay.png",
   "end_card_seconds": 3.0,
-  "thumbnail_icon": "ram"
+  "thumbnail_icon": "ram",
+  "thumbnail_stat": "$149 → $239",
+  "thumbnail_image": "wikimedia:DDR5 SDRAM module",
+  "thumbnail_inset": "wikimedia:Nvidia H100 GPU"
 }

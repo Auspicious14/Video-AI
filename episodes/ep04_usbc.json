@@ -175,10 +175,16 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "Looks identical.\nPerforms nothing alike.",
-          "cue": "there are no markings",
-          "duration_weight": 1.8
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.tvtechnology.com/opinion/here-we-go-againhigher-usb-c-speed-with-confusion-everywhere",
+            "headline": "Here We Go Again—Higher USB-C Speed With Confusion Everywhere",
+            "outlet": "TV Tech",
+            "date": "5 Oct 2022",
+            "highlight": "Confusion Everywhere"
+          },
+          "cue": "there are no markings"
         },
         {
           "kind": "pexels_video",
@@ -216,8 +222,8 @@
       "narration": "There is one more thing to watch. The European Commission is due to report by the end of December 2026 on whether its charger rules should reach cables. So the rules may still change. Until they do, the lesson is simple. The port is the easy part. What the cable can do is the real question. And that is the second order of USB-C: one shape, many promises.",
       "scenes": [
         {
-          "kind": "pexels_video",
-          "query": "brussels european commission building",
+          "kind": "wikimedia",
+          "query": "Berlaymont building European Commission",
           "duration_weight": 2
         },
         {
@@ -239,5 +245,8 @@
   "logo": "assets/brand/second_order_overlay.png",
   "end_card": "assets/brand/second_order_overlay.png",
   "end_card_seconds": 3.0,
-  "thumbnail_icon": "usbc"
+  "thumbnail_icon": "usbc",
+  "thumbnail_stat": "0.48 vs 80 Gbps",
+  "thumbnail_image": "wikimedia:USB-C cable connector",
+  "thumbnail_inset": "wikimedia:USB Type-C receptacle"
 }

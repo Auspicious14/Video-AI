@@ -1,0 +1,54 @@
+# Builds the real-world visuals and thumbnails for every episode plan, then commits them to the
+# `previews` branch. Runs when a plan or the packaging code changes on plan-mode, or by hand.
+name: Preview episode visuals
+
+on:
+  push:
+    branches: [plan-mode]
+    paths:
+      - "episodes/**"
+      - "services/plan_mode/**"
+      - "scripts/preview_assets.py"
+      - ".github/workflows/preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q "pydantic>=2.10" pillow numpy opencv-python-headless httpx aiohttp requests python-dotenv
+      - name: Build previews
+        run: |
+          mkdir -p /tmp/previews
+          for plan in episodes/*.json; do
+            name=$(basename "$plan" .json)
+            python scripts/preview_assets.py "$plan" "/tmp/previews/$name" || echo "preview failed: $plan"
+          done
+      - name: Commit to previews branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin previews || true
+          git switch --orphan previews-new
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/previews/* .
+          echo "Built from ${GITHUB_SHA}" > SOURCE.txt
+          git add -A
+          git commit -qm "previews for ${GITHUB_SHA::7}"
+          git push -f origin previews-new:previews

@@ -24,6 +24,7 @@ class VisualKind(str, Enum):
     URL = "url"                      # direct http(s) URL or local file (image or video)
     TEXT_CARD = "text_card"          # generated title card, fully offline
     CHART = "chart"                  # animated bar chart from `chart` data, fully offline
+    NEWS = "news"                    # real article card (outlet, date, headline, lead image) from `news`
 
 
 _QUERY_KINDS = {VisualKind.WIKIMEDIA, VisualKind.PEXELS_IMAGE, VisualKind.PEXELS_VIDEO}
@@ -60,6 +61,15 @@ class ChartSpec(_Strict):
         return self
 
 
+class NewsSpec(_Strict):
+    url: str = Field(..., description="The real article URL")
+    headline: str = Field("", description="Headline exactly as published (the live page's og:title wins)")
+    outlet: str = Field("", description="Publication name, e.g. Tom's Hardware")
+    date: str = Field("", description="Publish date as shown, e.g. 9 Jan 2026")
+    highlight: str = Field("", description="Words in the headline to mark with a highlighter")
+    image_url: str = Field("", description="Lead image; default is the page's og:image")
+
+
 class Scene(_Strict):
     kind: VisualKind
     query: str | None = Field(None, description="Search text for wikimedia / pexels_* kinds")
@@ -74,6 +84,7 @@ class Scene(_Strict):
                     "between neighbouring cues by duration_weight.",
     )
     chart: ChartSpec | None = Field(None, description="Data for kind=chart")
+    news: NewsSpec | None = Field(None, description="Article for kind=news")
 
     @field_validator("query", "url", "text", "caption", "cue")
     @classmethod
@@ -91,6 +102,8 @@ class Scene(_Strict):
             raise ValueError("kind 'url' requires 'url'")
         if self.kind is VisualKind.TEXT_CARD and not self.text:
             raise ValueError("kind 'text_card' requires 'text'")
+        if self.kind is VisualKind.NEWS and self.news is None:
+            raise ValueError("kind=news needs a `news` object with at least `url`")
         if self.kind is VisualKind.CHART and self.chart is None:
             raise ValueError("kind 'chart' requires 'chart'")
         return self
@@ -98,7 +111,8 @@ class Scene(_Strict):
     @property
     def fallback_text(self) -> str:
         """Text for the text-card used when asset retrieval fails."""
-        return self.text or self.caption or self.query or (self.chart.title if self.chart else "")
+        news = f"{self.news.outlet}: {self.news.headline}".strip(": ") if self.news else ""
+        return self.text or self.caption or self.query or (self.chart.title if self.chart else "") or news
 
 
 class Section(_Strict):
@@ -139,7 +153,10 @@ class ProductionPlan(_Strict):
     subtitles: bool = True
     thumbnail_text: str = Field("", description="2-4 words for the thumbnail (use \\n for line breaks); "
                                 "empty = no thumbnails are made")
-    thumbnail_icon: str = Field("", description="Thumbnail graphic: ram | ssd | usbc (empty = text only)")
+    thumbnail_icon: str = Field("", description="Fallback graphic when no photo: ram | ssd | usbc")
+    thumbnail_image: str = Field("", description="Real photo of the subject (the effect): path, URL or 'wikimedia:<query>'")
+    thumbnail_inset: str = Field("", description="Photo of the cause, shown in the Second Order ring: path, URL or 'wikimedia:<query>'")
+    thumbnail_stat: str = Field("", description="One hard number for the price-tag chip, e.g. '$149 → $239'")
     logo: str | None = Field(None, description="Transparent logo PNG used as the thumbnail corner mark")
     end_card: str | None = Field(None, description="Logo image shown after the narration ends")
     end_card_seconds: float = Field(3.0, ge=1.0, le=10.0, description="How long the end card is shown")
