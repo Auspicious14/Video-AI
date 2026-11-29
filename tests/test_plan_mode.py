@@ -402,3 +402,22 @@ def test_file_query_pins_exact_commons_file():
             raise AssertionError("pinned query must not search")
 
     assert asyncio.run(_candidates(P(), "File:DDR5 RAM.jpg", False)) == ["asset:File:DDR5 RAM.jpg"]
+
+
+def test_wikimedia_query_shortens_until_it_finds_something():
+    import asyncio
+    from types import SimpleNamespace as NS
+
+    from services.plan_mode.runner import _candidates
+
+    seen = []
+
+    class P:
+        name = "wikimedia"
+
+        async def search(self, intent, limit=8):
+            seen.append(intent.concise_search_query)
+            return [NS(title="File:Cleanroom.jpg", description="")] if len(intent.concise_search_query.split()) <= 2 else []
+
+    out = asyncio.run(_candidates(P(), "cleanroom semiconductor fab wafers", False))
+    assert out and len(seen) == 3

@@ -96,7 +96,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "semiconductor fab cleanroom wafers",
+          "query": "cleanroom semiconductor",
           "duration_weight": 2
         },
         {
@@ -113,7 +113,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "GPU package HBM memory stacks interposer",
+          "query": "HBM2 GPU interposer",
           "duration_weight": 2
         },
         {

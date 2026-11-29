@@ -108,6 +108,11 @@ async def _candidates(provider, query: str, want_video: bool, limit: int = 8):
         asset = await asyncio.to_thread(provider.fetch_file, query, intent)
         return [asset] if asset else []
     found = await provider.search(intent, limit=limit)
+    if not found and getattr(provider, "name", "") == "wikimedia":
+        words = query.split()  # Commons ANDs the words; drop trailing ones until something matches
+        while not found and len(words) > 1:
+            words = words[:-1]
+            found = await provider.search(_intent(" ".join(words), want_video), limit=limit)
     return relevant_first(found, query) if getattr(provider, "name", "") == "wikimedia" else found
 
 
