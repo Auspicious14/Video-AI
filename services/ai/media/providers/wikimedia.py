@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import urllib.parse
 
 import requests
@@ -84,7 +85,7 @@ class WikimediaProvider(MediaProvider):
                     "https://commons.wikimedia.org/w/api.php?"
                     "action=query"
                     "&prop=imageinfo"
-                    "&iiprop=url|size|mime"
+                    "&iiprop=url|size|mime|extmetadata"
                     "&format=json"
                     "&origin=*"
                     f"&titles={urllib.parse.quote(title)}"
@@ -110,6 +111,10 @@ class WikimediaProvider(MediaProvider):
                     ALLOWED_MIMES = {"image/jpeg", "image/png", "image/gif", "image/webp"}
                     if mime.lower() not in ALLOWED_MIMES:
                         continue
+                    meta = img.get("extmetadata") or {}
+                    licence = (meta.get("LicenseShortName") or {}).get("value", "") or "see file page"
+                    artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
+                    file_page = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
                     width = img.get("width", 1920)
                     height = img.get("height", 1080)
 
@@ -118,8 +123,8 @@ class WikimediaProvider(MediaProvider):
                             provider_id=title,
                             title=title,
                             description=item.get("snippet", ""),
-                            author="Wikimedia Commons",
-                            preview_url=url,
+                            author=artist or "Wikimedia Commons",
+                            preview_url=file_page,
                             url=url,
                             provider=self.name,
                             kind=intent.preferred_asset_kind,  # Fixed: was intent.kind
@@ -130,7 +135,7 @@ class WikimediaProvider(MediaProvider):
                             aspect_ratio=width / max(height, 1),
                             freshness=.60,
                             credibility=.98,
-                            licensing="public_domain",
+                            licensing=licence,
                         )
                     )
 

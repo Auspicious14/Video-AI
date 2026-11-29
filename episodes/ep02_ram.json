@@ -96,12 +96,12 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "SK hynix headquarters",
+          "query": "SK Hynix",
           "duration_weight": 2
         },
         {
           "kind": "wikimedia",
-          "query": "DRAM chip wafer",
+          "query": "silicon wafer",
           "cue": "The most profitable product",
           "duration_weight": 2
         }
@@ -277,5 +277,5 @@
   "thumbnail_icon": "ram",
   "thumbnail_stat": "$149 → $239",
   "thumbnail_image": "wikimedia:DDR5 SDRAM module",
-  "thumbnail_inset": "wikimedia:Nvidia H100 GPU"
+  "thumbnail_inset": "wikimedia:Nvidia DGX server"
 }

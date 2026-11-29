@@ -470,13 +470,13 @@ def _stat_chip(img, text, x, y, size=78, colour=None):
     f = _font(size)
     tw = d.textlength(text, font=f)
     h = int(size * 1.45)
-    hole = int(h * 0.42)
+    hole = int(size * 0.25)
+    W = img.width
+    x = min(x, W - (tw + hole + size * 0.9) - 30)
     box = (x, y, x + tw + hole + size * 0.9, y + h)
     d.rounded_rectangle((box[0] + 6, box[1] + 9, box[2] + 6, box[3] + 9), radius=h // 4, fill=(0, 0, 0, 150))
     d.rounded_rectangle(box, radius=h // 4, fill=colour, outline=WHITE, width=5)
-    cx, cy = x + hole * 0.75, y + h / 2
-    d.ellipse((cx - hole * 0.22, cy - hole * 0.22, cx + hole * 0.22, cy + hole * 0.22), fill=WHITE)
-    d.text((x + hole + size * 0.35, y + (h - size * 1.18) / 2), text, font=f, fill=WHITE)
+    d.text((x + hole + size * 0.2, y + (h - size * 1.18) / 2), text, font=f, fill=WHITE)
     return box
 
 
@@ -617,7 +617,7 @@ def image_credit_lines(scene_credits: list[dict]) -> list[str]:
             bits.append(f"by {c['author']}")
         if c.get("licensing"):
             bits.append(f"({c['licensing']})")
-        lines.append(" ".join(bits) + f" — {c['url']}")
+        lines.append(" ".join(bits) + f" — {c.get('page') or c['url']}")
     return lines
 
 

@@ -192,6 +192,7 @@ async def resolve_scene(
                 "title": asset.title,
                 "author": asset.author,
                 "licensing": asset.licensing,
+                "page": asset.preview_url,
             }
 
         path = await _download(asset)
