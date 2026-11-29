@@ -31,23 +31,25 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q "pydantic>=2.10" pillow numpy opencv-python-headless httpx aiohttp requests python-dotenv
+          grep -viE "^\s*(torch|pykokoro)" requirements.txt > /tmp/req.txt
+          pip install -q -r /tmp/req.txt opencv-python-headless
       - name: Build previews
         run: |
           mkdir -p /tmp/previews
           for plan in episodes/*.json; do
             name=$(basename "$plan" .json)
-            python scripts/preview_assets.py "$plan" "/tmp/previews/$name" || echo "preview failed: $plan"
+            mkdir -p "/tmp/previews/$name"
+            python scripts/preview_assets.py "$plan" "/tmp/previews/$name" > "/tmp/previews/$name/log.txt" 2>&1 \
+              || echo "preview failed: $plan"
+            tail -5 "/tmp/previews/$name/log.txt"
           done
       - name: Commit to previews branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin previews || true
           git switch --orphan previews-new
-          git rm -rq --cached . || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r /tmp/previews/* .
+          cp -r /tmp/previews/. .
           echo "Built from ${GITHUB_SHA}" > SOURCE.txt
           git add -A
           git commit -qm "previews for ${GITHUB_SHA::7}"
