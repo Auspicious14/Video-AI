@@ -101,7 +101,7 @@
         },
         {
           "kind": "wikimedia",
-          "query": "silicon wafer",
+          "query": "File:12-inch silicon wafer.jpg",
           "cue": "The most profitable product",
           "duration_weight": 2
         }
@@ -113,7 +113,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "HBM2 GPU interposer",
+          "query": "Radeon Fury X",
           "duration_weight": 2
         },
         {
