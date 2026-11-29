@@ -141,10 +141,9 @@ def _image_ok(path: Path) -> bool:
 
 
 def _text_card(text: str, dest: Path, width: int, height: int) -> Path:
-    from services.renderer import create_fallback_frame
+    from services.plan_mode.cards import render_text_card
 
-    create_fallback_frame(text or "…", dest, width, height)
-    return dest
+    return render_text_card(text or "…", dest, width, height)
 
 
 async def _download(asset):
@@ -325,14 +324,49 @@ def word_times(narration: str, start: float, duration: float) -> list[tuple[str,
     return out
 
 
+def _card_breaks(tokens: list[str], max_words: int) -> list[int]:
+    """Start indexes of the cards for ONE sentence: even-sized, snapped to a comma/colon when one is near."""
+    n = len(tokens)
+    if n <= max_words:
+        return [0]
+    k = -(-n // max_words)
+    cuts = [0]
+    for j in range(1, k):
+        ideal = round(j * n / k)
+        best = ideal
+        for off in (0, -1, 1, -2, 2):  # prefer a natural pause close to the even split
+            i = ideal + off
+            if cuts[-1] < i < n and tokens[i - 1].rstrip()[-1:] in ",;:—-":
+                best = i
+                break
+        cuts.append(max(best, cuts[-1] + 1))
+    return cuts
+
+
 def build_subtitle_lines(
-    narration: str, start: float, duration: float, words_per_card: int = 7
+    narration: str, start: float, duration: float, words_per_card: int = 8
 ) -> list[tuple[str, float, float]]:
-    """Timed subtitle cards for one section, offset to its place in the full audio."""
+    """Timed subtitle cards for one section, offset to its place in the full audio.
+
+    A card never spans two sentences: each sentence is split on its own into even cards of at most
+    ``words_per_card`` words, so the next sentence always starts on a fresh card.
+    """
     wt = word_times(narration, start, duration)
     if not wt:
         return []
-    groups = [wt[i:i + words_per_card] for i in range(0, len(wt), words_per_card)]
+    sentences, cur = [], []
+    for item in wt:
+        cur.append(item)
+        if re.search(r"[.!?][\"')\]]*$", item[0]):
+            sentences.append(cur)
+            cur = []
+    if cur:
+        sentences.append(cur)
+    groups = []
+    for sent in sentences:
+        toks = [w for w, _, _ in sent]
+        cuts = _card_breaks(toks, words_per_card) + [len(sent)]
+        groups += [sent[a:b] for a, b in zip(cuts, cuts[1:])]
     out = []
     for gi, g in enumerate(groups):
         t0 = g[0][1]

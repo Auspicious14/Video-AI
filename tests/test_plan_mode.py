@@ -445,3 +445,29 @@ def test_short_plans_are_valid_vertical_single_section_cuts():
         assert "unknown section" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("unknown section must fail")
+
+
+def test_subtitle_cards_never_span_two_sentences():
+    from services.plan_mode.runner import build_subtitle_lines
+
+    narr = ("Look for the certification marks, a lightning bolt with a five. If you cannot tell, assume the slowest. "
+            "Same port, very different cables and a very long second clause that keeps going on.")
+    lines = build_subtitle_lines(narr, 0.0, 20.0)
+    for text, _, _ in lines:
+        inner = text.rstrip(".").split(". ")
+        assert len(inner) == 1, text           # no ". " inside a card = no sentence boundary inside
+        assert len(text.split()) <= 8
+    starts = [t for t, _, _ in lines if t.startswith(("If you", "Same port"))]
+    assert len(starts) == 2                    # each new sentence opens a fresh card
+    assert lines[0][1] == 0.0 and lines[-1][2] == pytest.approx(20.0)
+
+
+def test_text_card_strips_emoji_and_keeps_line_breaks(tmp_path):
+    from PIL import Image
+
+    from services.plan_mode.cards import clean, render_text_card
+
+    assert "⚡" not in clean("Thunderbolt ⚡ or ⚡5") and "→" in clean("a → b")
+    for w, h in ((1920, 1080), (1080, 1920)):
+        out = render_text_card("TLC = 3 bits per cell\nQLC = 4 bits per cell", tmp_path / f"c{w}.png", w, h)
+        assert Image.open(out).size == (w, h)
