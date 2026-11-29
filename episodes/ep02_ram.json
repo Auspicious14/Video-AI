@@ -96,7 +96,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "SK Hynix",
+          "query": "SK hynix memory chip",
           "duration_weight": 2
         },
         {
@@ -277,5 +277,5 @@
   "thumbnail_icon": "ram",
   "thumbnail_stat": "$149 → $239",
   "thumbnail_image": "wikimedia:DDR5 SDRAM module",
-  "thumbnail_inset": "wikimedia:Nvidia DGX server"
+  "thumbnail_inset": "wikimedia:supercomputer"
 }
