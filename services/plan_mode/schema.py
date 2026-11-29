@@ -137,6 +137,12 @@ class ProductionPlan(_Strict):
     hook: str = Field("", description="Optional text overlaid for the first 3 seconds")
     cta: str = Field("", description="Optional text overlaid for the last 5 seconds")
     subtitles: bool = True
+    thumbnail_text: str = Field("", description="2-4 words for the thumbnail (use \\n for line breaks); "
+                                "empty = no thumbnails are made")
+    thumbnail_icon: str = Field("", description="Thumbnail graphic: ram | ssd | usbc (empty = text only)")
+    logo: str | None = Field(None, description="Transparent logo PNG used as the thumbnail corner mark")
+    end_card: str | None = Field(None, description="Logo image shown after the narration ends")
+    end_card_seconds: float = Field(3.0, ge=1.0, le=10.0, description="How long the end card is shown")
     sections: list[Section] = Field(..., min_length=1)
 
     @property

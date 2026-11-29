@@ -1,0 +1,271 @@
+{
+  "title": "Why AI Is Making SSDs Expensive",
+  "description": "First AI came for your RAM. Now it is coming for your storage. Why chatbots and AI agents need flash memory, what Nvidia's new context-memory tier does, and why the price of an SSD has jumped.\n\nSources:\nNotebookcheck — 256GB TLC SSD contract price $134.20 in Q3 2026 vs $33.30 a year earlier (contract, not retail): https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html\nTrendForce News — Nvidia Vera Rubin CMX flash layer between HBM and network storage: https://www.trendforce.com/news/?p=62773\nTom's Hardware — Sandisk to double enterprise 3D NAND price in Q1 2026 (Nomura): https://www.tomshardware.com/pc-components/ssds/sandisk-to-double-price-of-3d-nand-for-enterprise-ssds-in-q1-2026-hyperscalers-to-pay-top-dollar-for-storage-as-ai-continues-to-roll\nTech Insider (TrendForce data) — Q4 2026 NAND +15-20%, enterprise SSD +23-28%, enterprise SSD bit demand +80%: https://tech-insider.org/nand-shortage-ssd-prices-2026/\nTrendForce News — memory makers prioritise HBM, server DDR5 and enterprise QLC SSDs (12 Nov 2026): https://www.trendforce.com/news/?p=66528\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf",
+  "tags": [
+    "SSD prices",
+    "NAND flash",
+    "AI",
+    "Nvidia",
+    "Vera Rubin",
+    "KV cache",
+    "storage shortage",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "16:9",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "AI is coming for your storage too",
+  "cta": "",
+  "subtitles": true,
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "In the third quarter of 2025, a basic 256 gigabyte solid state drive had a contract price of about thirty-three dollars. A year later, it was about one hundred and thirty-four. That is according to a price report covered by Notebookcheck, and it is a contract price, not what you see at the shop. But the direction is clear. First, AI came for your memory. Now it is coming for your storage.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "solid state drive computer",
+          "duration_weight": 2
+        },
+        {
+          "kind": "chart",
+          "cue": "about thirty-three dollars",
+          "duration_weight": 2.2,
+          "chart": {
+            "title": "256GB TLC SSD, contract price",
+            "labels": [
+              "Q3 2025",
+              "Q3 2026"
+            ],
+            "values": [
+              33.3,
+              134.2
+            ],
+            "fmt": "${:.2f}",
+            "source": "Notebookcheck (contract, not retail)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "text_card",
+          "text": "Contract price,\nnot shop price",
+          "cue": "it is a contract price",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "What an SSD is",
+      "narration": "Quick refresher. An SSD stores your data in NAND flash, chips that keep their contents even when the power is off. Manufacturers pack more bits into each cell to cut the cost: TLC cells hold three bits, QLC cells hold four. More bits per cell means cheaper capacity, which is why big cloud storage leans on QLC. NAND is made by many of the same companies that make DRAM, including Samsung, SK hynix and Micron, alongside Kioxia and Sandisk.",
+      "scenes": [
+        {
+          "kind": "wikimedia",
+          "query": "solid-state drive internals",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "TLC = 3 bits per cell\nQLC = 4 bits per cell",
+          "cue": "Manufacturers pack more bits",
+          "duration_weight": 2
+        },
+        {
+          "kind": "pexels_video",
+          "query": "semiconductor wafer manufacturing",
+          "cue": "NAND is made by many",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "From training to inference",
+      "narration": "For years, the AI story was about training: huge clusters learning from huge datasets. Training is a giant one-off job. Inference is different. It is every question, every day, from a very large number of people, plus a growing number of AI agents that work on a task for hours. Inference never ends, and it needs somewhere to keep context. At CES in January, Nvidia introduced a storage platform designed for exactly this, agentic AI inference.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "artificial intelligence server room",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Training = a giant one-off job\nInference = every question, every day",
+          "cue": "Inference is different",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "CES, January 2026\nNvidia: storage platform for agentic AI inference",
+          "cue": "At CES in January",
+          "duration_weight": 1.8
+        }
+      ]
+    },
+    {
+      "title": "Why AI needs storage",
+      "narration": "You might think AI only needs fast memory and powerful chips. But think about what happens when you chat with an AI model. It has to keep track of everything said so far, your question, its earlier answers, any files you gave it. The model stores that working memory in what is called a KV cache. And that cache sits in HBM, the very expensive memory next to the processor. HBM is fast, but it is small. As conversations get longer and AI agents work for hours, the cache outgrows it.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "person typing on laptop chat",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "KV cache\nthe model's working memory of your conversation",
+          "cue": "what is called a KV cache",
+          "duration_weight": 2
+        },
+        {
+          "kind": "pexels_video",
+          "query": "data center server racks",
+          "cue": "HBM is fast, but it is small",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "Nvidia's answer",
+      "narration": "Nvidia's answer is to add a new layer. In its Vera Rubin platform, a feature called Context Memory eXtension puts a flash storage tier between the processor's memory and the network storage. When the cache no longer fits in HBM, it is pushed out to fast flash, and pulled back when it is needed. Flash means NAND chips, the same chips inside your SSD. Samsung reportedly began mass production of an enterprise drive for Vera Rubin in July. A feature built for AI inference quietly became a major new customer for NAND factories.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "nvidia gpu server",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "HBM  →  flash tier  →  network storage",
+          "cue": "puts a flash storage tier",
+          "duration_weight": 2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "NAND flash memory chip",
+          "cue": "Flash means NAND chips",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "What the forecasts say",
+      "narration": "Analysts at TrendForce expect NAND contract prices to climb another fifteen to twenty percent in the fourth quarter of 2026. For enterprise SSDs, the kind bought by cloud providers, they expect twenty-three to twenty-eight percent in that quarter alone. TrendForce also projects that enterprise SSD demand could grow by more than eighty percent this year. Earlier in the year, Nomura reported that Sandisk was set to double the price of its high capacity NAND for enterprise drives.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "cloud computing data center corridor",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Q4 2026 forecast (TrendForce)\nNAND +15–20%   |   Enterprise SSD +23–28%",
+          "cue": "fifteen to twenty percent",
+          "duration_weight": 2.4
+        },
+        {
+          "kind": "text_card",
+          "text": "Enterprise SSD demand\n+80% growth projected for 2026",
+          "cue": "TrendForce also projects",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "text_card",
+          "text": "Sandisk to double enterprise NAND price\nNomura, Q1 2026",
+          "cue": "Earlier in the year",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Not a straight line",
+      "narration": "None of this moves in a straight line. TrendForce's own report says the market has split in two: enterprise SSD prices are rising much faster than consumer flash, eMMC and UFS. NAND spot prices even slipped in June, before the Vera Rubin ramp pushed them back up. So be careful with headlines that say everything costs four times more. The contract price measures what big buyers pay. It is a signal about the direction, not a receipt.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "price chart graph screen",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Enterprise SSD  ↑↑\nConsumer flash  ↑ (modest so far)",
+          "cue": "TrendForce's own report",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "NAND spot price dipped in June,\nthen rebounded with Vera Rubin ramp",
+          "cue": "NAND spot prices even slipped",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "Why you feel it",
+      "narration": "So why does a data centre story change the price of your laptop's drive? Because the factories are shared. TrendForce reports that Samsung, SK hynix and Micron are prioritising their advanced capacity for AI memory, server memory and enterprise SSDs, which indirectly limits supply for consumer products. To be fair, consumer prices have moved less than enterprise prices so far. But the pressure is there. Valve said the Steam Deck was out of stock because of memory and storage shortages.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "laptop repair upgrade",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Shared factories:\nenterprise first, consumer second",
+          "cue": "Because the factories are shared",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Steam Deck out of stock\n\"memory and storage shortages\"",
+          "cue": "Valve said the Steam Deck",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "The other storage",
+      "narration": "Flash is not the only storage feeling the squeeze. GamersNexus reported that, partly thanks to data centres, there is now a hard drive shortage too. It listed unexpected data centre demand for flash, manufacturers prioritising higher margin enterprise SSDs, and some manufacturers deliberately cutting output. So the pressure is not on one product. It reaches fast storage and slow storage alike.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "hard disk drive close up",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Hard drive shortage too\nGamersNexus",
+          "cue": "there is now a hard drive shortage",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "What it means",
+      "narration": "Here is the second-order lesson. AI's appetite is not limited to chips. It spreads to every part of the machine that holds its thinking: memory first, and now storage. We do not know how long it lasts, and it depends on whether AI usage keeps growing at this pace. If you are buying a drive, check the price per terabyte, not just the brand. And the next time an AI assistant answers instantly, remember there is a flash drive somewhere that someone else's budget is paying for.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "electronics store shelf computer parts",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Check the price per terabyte,\nnot just the brand",
+          "cue": "check the price per terabyte",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "SECOND ORDER\nWhy AI Is Making SSDs Expensive",
+          "cue": "And the next time an AI assistant",
+          "duration_weight": 1.5
+        }
+      ]
+    }
+  ],
+  "thumbnail_text": "SSD PRICES\nSURGE",
+  "logo": "assets/brand/second_order_overlay.png",
+  "end_card": "assets/brand/second_order_overlay.png",
+  "end_card_seconds": 3.0,
+  "thumbnail_icon": "ssd"
+}

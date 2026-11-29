@@ -744,6 +744,10 @@ def _chain_with_transitions(
         inputs += ["-i", str(clip_path)]
 
     n             = len(scene_clips)
+    if n > 16:
+        # One xfade graph over dozens of 1080p inputs exhausts memory on small machines.
+        print("[renderer] many scenes: using hard-cut concat")
+        return _chain_with_concat(scene_clips, tmp, fps, overlap=transition_duration)
     chain_filter  = ""
     prev_label    = "0:v"
     offset        = 0.0
@@ -776,7 +780,7 @@ def _chain_with_transitions(
     result = subprocess.run(cmd, capture_output=True)
     if result.returncode != 0:
         print("[renderer] xfade unavailable, falling back to concat")
-        return _chain_with_concat(scene_clips, tmp, fps)
+        return _chain_with_concat(scene_clips, tmp, fps, overlap=transition_duration)
 
     return output_path
 
@@ -785,11 +789,21 @@ def _chain_with_concat(
     scene_clips: List[Tuple[Path, float]],
     tmp: Path,
     fps: int,
+    overlap: float = 0.0,
 ) -> Path:
-    """Hard-cut concat fallback when xfade is not available."""
+    """Hard-cut concat fallback when xfade is not available.
+
+    Callers pad every clip but the last by the crossfade overlap. Without crossfades that
+    padding would push every later scene late against the voice, so trim it here.
+    """
     # Re-encode all clips to ensure uniform codec/fps before concat
     concat_file = tmp / "concat.txt"
-    lines = [f"file '{clip}'\n" for clip, _ in scene_clips]
+    lines = []
+    last = len(scene_clips) - 1
+    for idx, (clip, dur) in enumerate(scene_clips):
+        lines.append(f"file '{clip}'\n")
+        if overlap > 0 and idx < last:
+            lines.append(f"outpoint {max(0.1, dur - overlap):.3f}\n")
     concat_file.write_text("".join(lines))
 
     output_path = tmp / "chained.mp4"

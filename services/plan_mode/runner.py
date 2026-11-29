@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from config import OUTPUT_DIR
+from services.plan_mode import packaging
 from services.plan_mode.schema import (
     ProductionPlan, Scene, Section, VisualKind, _find_phrase, _norm_words, split_durations,
 )
@@ -310,7 +311,7 @@ def pick_motion(rs: "ResolvedScene", index: int) -> str | None:
     """Motion for still images (None for video clips). Text cards barely move so the text stays crisp."""
     if rs.is_video:
         return None
-    if rs.source in ("text_card", "fallback", "chart_pending"):
+    if rs.source in ("text_card", "fallback", "chart_pending", "end_card"):
         return "card"
     cycle = ["zoom_in", "pan_right", "zoom_out", "pan_left", "tilt_down"]
     return cycle[index % len(cycle)]
@@ -350,18 +351,27 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
     music_path = None
     if plan.music:
         try:
-            from services.ai.media.asset import MediaAsset
-            from services.ai.media.asset_types import AssetKind
+            if plan.music.startswith(("http://", "https://", "file://")):
+                from services.ai.media.asset import MediaAsset
+                from services.ai.media.asset_types import AssetKind
 
-            m = plan.music
-            if not m.startswith(("http://", "https://", "file://")):
-                p = Path(m).expanduser()
-                m = str(p if p.is_absolute() else (plan_dir / p).resolve())
-            music_path = await _download(
-                MediaAsset(url=m, kind=AssetKind.LOCAL, provider="music", provider_id=m)
-            )
+                music_path = await _download(
+                    MediaAsset(url=plan.music, kind=AssetKind.LOCAL, provider="music", provider_id=plan.music)
+                )
+            else:
+                music_path = packaging.find_local(plan.music, plan_dir)
+                if music_path is None:
+                    raise FileNotFoundError(plan.music)
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"music skipped: {exc}")
+
+    logo_path = packaging.find_local(plan.logo, plan_dir)
+    if plan.logo and logo_path is None:
+        warnings.append(f"logo not found, thumbnails will have no corner mark: {plan.logo}")
+    end_card_src = packaging.find_local(plan.end_card, plan_dir)
+    if plan.end_card and end_card_src is None:
+        warnings.append(f"end card not found, none added: {plan.end_card}")
+    tail = plan.end_card_seconds if end_card_src else 0.0
 
     # 2. Narration, one TTS call per section so each section's real duration is known
     section_audio: list[Path] = []
@@ -373,9 +383,20 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
         section_secs.append(get_audio_duration(path))
     audio_path = _concat_audio(section_audio, work_dir / "narration.wav")
     total = sum(section_secs)
+    if music_path or tail:
+        try:
+            audio_path = packaging.prepare_audio(audio_path, music_path, work_dir / "soundtrack.wav", total, tail)
+        except Exception as exc:  # noqa: BLE001 - never lose the render over the music bed
+            warnings.append(f"music/end-card audio failed, using narration only: {exc}")
+            music_path, tail = None, 0.0
 
     # 3. Timeline + subtitles
     scene_secs = [section_scene_durations(sec, secs) for sec, secs in zip(plan.sections, section_secs)]
+    if tail:
+        card_png = packaging.make_end_card(end_card_src, work_dir / "end_card.png", width, height)
+        resolved.append(ResolvedScene(card_png, False, "end_card", "End card",
+                                      Scene(kind=VisualKind.URL, url=str(end_card_src), caption="end card")))
+        scene_secs.append([tail])
     durations = scene_clip_durations(scene_secs)
 
     # Charts need their exact on-screen duration, which is only known now.
@@ -405,27 +426,54 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
         ai_clip_paths=[r.path if r.is_video else None for r in resolved],
         script={"hook": plan.hook, "cta": plan.cta},
         job_id=run_id,
-        actual_duration=total,
+        actual_duration=total + tail,
         subtitle_lines=subtitle_lines,
-        bgm_path=music_path,
+        bgm_path=None,  # the music bed is already mixed (and ducked) into audio_path
         aspect_ratio=plan.aspect_ratio,
         motions=[pick_motion(r, i) for i, r in enumerate(resolved)],
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(video), str(out_path))
 
-    # 5. Sidecar: YouTube metadata + per-scene credits (Wikimedia/Pexels attribution)
+    # 5. Packaging: thumbnails, chapters, upload-ready metadata
+    thumbs: list[Path] = []
+    if plan.thumbnail_text:
+        try:
+            bg = None
+            for r in resolved:
+                if r.source in ("text_card", "fallback", "chart_pending", "chart", "end_card"):
+                    continue
+                bg = packaging.extract_frame(r.path, work_dir / "thumb_bg.png") if r.is_video else r.path
+                if bg:
+                    break
+            thumbs = packaging.make_thumbnails(
+                plan.thumbnail_text, bg, logo_path, out_path.parent, out_path.stem, icon=plan.thumbnail_icon)
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"thumbnails failed: {exc}")
+
+    music_credit = ("Music: original instrumental track generated for Second Order (vidIQ AI Music)."
+                    if music_path else "")
+    scene_credits = [{"section": r.section, "kind": r.scene.kind.value, "source": r.source,
+                      "caption": r.scene.caption, **r.credit} for r in resolved]
+    chapters = packaging.build_chapters([s.title for s in plan.sections], section_secs)
+    meta = packaging.build_metadata(
+        title=plan.title, description=plan.description, tags=plan.tags, chapters=chapters,
+        thumbnails=thumbs, music_credit=music_credit, scene_credits=scene_credits)
+    meta["duration_seconds"] = round(total + tail, 2)
+    meta["warnings"] = warnings
+    meta_path = out_path.with_suffix(".youtube.json")
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_path.with_suffix(".description.txt").write_text(meta["description"], encoding="utf-8")
+
+    # Sidecar: per-scene credits (Wikimedia/Pexels attribution)
     credits_path = out_path.with_suffix(".credits.json")
     credits_path.write_text(json.dumps({
         "title": plan.title,
         "description": plan.description,
         "tags": plan.tags,
-        "duration_seconds": round(total, 2),
+        "duration_seconds": round(total + tail, 2),
         "warnings": warnings,
-        "scenes": [
-            {"section": r.section, "kind": r.scene.kind.value, "source": r.source,
-             "caption": r.scene.caption, **r.credit}
-            for r in resolved
-        ],
+        "music": plan.music if music_path else None,
+        "scenes": scene_credits,
     }, indent=2), encoding="utf-8")
-    return PlanRunResult(out_path, total, warnings, credits_path)
+    return PlanRunResult(out_path, total + tail, warnings, credits_path)

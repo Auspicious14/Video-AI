@@ -143,8 +143,8 @@ def test_split_durations_rejects_nonpositive():
 def test_scene_clip_durations_account_for_xfade_overlap():
     from services.plan_mode.runner import TRANSITION_SECONDS, scene_clip_durations
 
-    # two sections (6s: 1:2, 4s: single scene) -> shares 2, 4, 4
-    d = scene_clip_durations([6.0, 4.0], [[1, 2], [1]])
+    # two sections (6s split 2+4, and 4s as a single scene) -> shares 2, 4, 4
+    d = scene_clip_durations([[2.0, 4.0], [4.0]])
     t = TRANSITION_SECONDS
     assert d == pytest.approx([2 + t, 4 + t, 4])
     # post-xfade timeline length equals the narration length

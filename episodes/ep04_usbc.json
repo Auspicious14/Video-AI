@@ -1,0 +1,243 @@
+{
+  "title": "Why USB-C Still Doesn't Just Work",
+  "description": "Europe forced one port on phones, tablets, cameras and laptops. So why does the cable in your drawer still charge your phone but fail on your laptop? The answer is that USB-C is a shape, not a promise.\n\nSources:\nIgor's Lab — the EU rule standardises the connector, not speed or power: https://www.igorslab.de/en/usb-c-and-cable-clutter-why-the-supposed-standard-often-isnt-one/\nCadence — EU timeline: phones, tablets, cameras by end of 2024, laptops from spring 2026: https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/usb-c-the-least-standard-standard-ever\nAcroname — USB-C cable names and data rates: https://acroname.com/blog/cable-shopping-guide-why-are-usb-c-cable-names-so-confusing\nTV Technology — no markings to tell USB 2.0 from USB4 v2.0 cables, 480 Mbps to 80 Gbps: https://www.tvtechnology.com/opinion/here-we-go-againhigher-usb-c-speed-with-confusion-everywhere\nheise — USB4 v2.0 80 Gbps / 240 W vs Thunderbolt 5 (140 W guaranteed): https://heise.de/-10242723\nAltium — EU Commission due to report by 28 Dec 2026 on extending the rules to cables: https://resources.altium.com/es/p/after-eu-laptop-charger-deadline-usb-c-becomes-design-baseline",
+  "tags": [
+    "USB-C",
+    "USB4",
+    "Thunderbolt",
+    "EU common charger",
+    "cables",
+    "tech explained",
+    "USB-IF",
+    "tech economics"
+  ],
+  "aspect_ratio": "16:9",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Why USB-C still doesn't just work",
+  "cta": "",
+  "subtitles": true,
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "In Europe, the law is clear. Phones, tablets and cameras had to switch to USB-C by the end of 2024. Laptops followed in spring 2026. One port, for everything. So why does the cable in your drawer charge your phone perfectly, and then barely charge your laptop? Or move your photos at a crawl? Or refuse to drive your monitor? The answer is simple. USB-C is a shape. It is not a promise.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "usb c cable laptop charging",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "EU rule: one port\nPhones & tablets by end 2024 · Laptops from spring 2026",
+          "cue": "One port, for everything",
+          "duration_weight": 2
+        },
+        {
+          "kind": "pexels_video",
+          "query": "tangled cables drawer",
+          "cue": "The answer is simple",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "Why USB-C won",
+      "narration": "To be fair, USB-C solved real problems. The connector is small, it plugs in either way up, and it can carry power, data and video through a single port. That is why Europe picked it as the common charger. The trouble is what the port can carry. The connector and the protocols are defined separately. In 2019, the same connector was used for USB 3, USB 3.1 Gen 1, USB 3.1 Gen 2 and Thunderbolt.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "smartphone charging usb cable",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Small · reversible · power + data + video",
+          "cue": "The connector is small",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "The connector and the protocols\nare defined separately",
+          "cue": "The trouble is what the port can carry",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "A shape, not a promise",
+      "narration": "The European rule standardises the connector, the part that physically plugs in. It does not standardise what the cable can do. Behind that same small oval are different worlds. Data speeds that range from four hundred and eighty megabits per second to eighty gigabits. Power that ranges from a few watts to two hundred and forty. And video support that may or may not exist. Two cables can look identical and differ by a factor of more than one hundred and sixty in speed.",
+      "scenes": [
+        {
+          "kind": "wikimedia",
+          "query": "USB-C connector",
+          "duration_weight": 2
+        },
+        {
+          "kind": "chart",
+          "cue": "Data speeds that range",
+          "duration_weight": 3,
+          "chart": {
+            "title": "Max data speed by USB-C cable type (Gbps)",
+            "labels": [
+              "USB 2.0",
+              "USB 5Gbps",
+              "USB 10Gbps",
+              "USB 20Gbps",
+              "USB4 40Gbps",
+              "USB4 v2 80Gbps"
+            ],
+            "values": [
+              0.48,
+              5,
+              10,
+              20,
+              40,
+              80
+            ],
+            "fmt": "{:g}",
+            "source": "USB-IF specifications",
+            "stagger_seconds": 0.5
+          }
+        },
+        {
+          "kind": "text_card",
+          "text": "80 Gbps ÷ 0.48 Gbps\nmore than 160× difference",
+          "cue": "Two cables can look identical",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "The naming mess",
+      "narration": "The names do not help. The same five gigabit speed has been called USB 3.0, then USB 3.1 Gen 1, then USB 3.2 Gen 1. The organisation behind the standard, the USB Implementers Forum, has since moved toward plain speed labels like USB 5 gigabit, but the older names are still printed on products and boxes. Even engineers admit they get tripped up by cable names.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "electronics packaging box specifications",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "USB 3.0  →  USB 3.1 Gen 1  →  USB 3.2 Gen 1\nAll the same 5 Gbps",
+          "cue": "The same five gigabit speed",
+          "duration_weight": 2.2
+        },
+        {
+          "kind": "text_card",
+          "text": "USB 5Gbps\nthe newer plain label",
+          "cue": "has since moved toward",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "USB4 and Thunderbolt",
+      "narration": "Then there is Thunderbolt. It uses the same connector, and it guarantees certain minimum speeds and features that a basic USB-C cable does not. The latest generations are similar, and different. A top USB4 version 2 cable can be certified for eighty gigabits and two hundred and forty watts. Thunderbolt 5 reaches eighty gigabits too, but only guarantees one hundred and forty watts. Same port, same speed on paper, different power rules.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "thunderbolt dock laptop desk",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "USB4 v2: 80 Gbps · up to 240 W\nThunderbolt 5: 80 Gbps · 140 W guaranteed",
+          "cue": "A top USB4 version 2 cable",
+          "duration_weight": 2.4
+        }
+      ]
+    },
+    {
+      "title": "Power, the quiet problem",
+      "narration": "Power is the same story. A phone sips power. A laptop gulps it. USB-C charging commonly runs from around one hundred watts up to two hundred and forty watts for laptops and tablets, while phones use less. If a cable or charger cannot deliver what the device asks for, it does not fail. It quietly charges slower, so the problem hides until you notice the battery is low.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "laptop charger power adapter",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Mismatched cable or charger:\nit charges, just much slower",
+          "cue": "If a cable or charger",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "Why you cannot tell",
+      "narration": "The worst part is that you often cannot see any of this. One trade publication points out that there are no markings that let the human eye tell whether a cable is USB 2.0, USB4 or USB4 version 2. Certification logos exist, and they help, but certified cables are often not clearly labeled, and the ports on computers are often not labeled at all. So a cable that fits perfectly can still be the bottleneck.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "hand plugging cable into laptop port",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Looks identical.\nPerforms nothing alike.",
+          "cue": "there are no markings",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "slow file transfer progress bar",
+          "cue": "So a cable that fits perfectly",
+          "duration_weight": 1.8
+        }
+      ]
+    },
+    {
+      "title": "How to buy one",
+      "narration": "So how do you buy a cable that works? First, decide the job. Then look for the certification marks. USB-IF certified cables carry logos that show the speed and the charging power. Thunderbolt cables carry a lightning bolt, and Thunderbolt 5 cables a lightning bolt with a five. If a cable has no marking at all, assume it is the slowest kind. It costs a few dollars more to be sure, and it saves a lot of confusion.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "shopping for cables electronics store",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Look for: speed + watts\nThunderbolt ⚡ or ⚡5",
+          "cue": "Then look for the certification marks",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "No marking?\nAssume the slowest.",
+          "cue": "If a cable has no marking",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "What is next",
+      "narration": "There is one more thing to watch. The European Commission is due to report by the end of December 2026 on whether its charger rules should reach cables. So the rules may still change. Until they do, the lesson is simple. The port is the easy part. What the cable can do is the real question. And that is the second order of USB-C: one shape, many promises.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "brussels european commission building",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "EU Commission due to report\nby 28 Dec 2026 on cables",
+          "cue": "The European Commission is due",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "SECOND ORDER\nWhy USB-C Still Doesn't Just Work",
+          "cue": "And that is the second order",
+          "duration_weight": 1.5
+        }
+      ]
+    }
+  ],
+  "thumbnail_text": "SAME PORT\n160× GAP",
+  "logo": "assets/brand/second_order_overlay.png",
+  "end_card": "assets/brand/second_order_overlay.png",
+  "end_card_seconds": 3.0,
+  "thumbnail_icon": "usbc"
+}

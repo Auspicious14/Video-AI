@@ -1,0 +1,260 @@
+{
+  "title": "Why Is RAM So Expensive?",
+  "description": "AI data centres are soaking up the world's memory-chip capacity, and the sticks in your PC are paying for it. Here is how three companies, one type of chip and a few billion dollars of AI orders pushed RAM prices through the roof, and how long it may last.\n\nSources:\nBloomberg — AI memory chip shortage (DRAM spot prices up nearly 700% in some cases): https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage/\nNetwork World — Samsung 32GB DDR5 module $149 to $239; SK hynix capacity sold out for 2026; Micron exits consumer: https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html\nTom's Hardware — HBM uses more wafer space than commodity memory: https://www.tomshardware.com/pc-components/dram/nvidias-demand-for-lpddr5x-could-double-smartphone-and-server-memory-prices-in-2026-seismic-shift-means-even-smartphone-class-memory-isnt-safe-from-ai-induced-crunch\nCounterpoint via GamesBeat — memory prices up 80-90% quarter on quarter in Q1 2026: https://gamesbeat.com/?p=316290\nTech Insider (TrendForce data) — PC DRAM contract prices up 105-110% in Q1 2026: https://tech-insider.org/ddr5-ram-prices-2026/\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf\nTechSpot — lawsuit alleging DRAM supply restriction (allegation, not proven): https://www.techspot.com/news/112934-ram-prices-expected-rise-another-40-50-q3.html\nTech Insider — Team Group CEO outlook, Micron fab timing: https://tech-insider.org/?p=52292",
+  "tags": [
+    "RAM prices",
+    "DDR5",
+    "memory shortage",
+    "AI",
+    "HBM",
+    "Samsung",
+    "SK hynix",
+    "Micron",
+    "PC building",
+    "tech economics"
+  ],
+  "aspect_ratio": "16:9",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Why RAM got so expensive",
+  "cta": "",
+  "subtitles": true,
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "A thirty-two gigabyte stick of DDR5 memory used to cost about one hundred and fifty dollars. In September 2025, Samsung raised its price to two hundred and thirty-nine. And that was only the start. In the first quarter of 2026, contract prices for PC memory rose by more than a hundred percent in just three months. Nothing about your computer changed. The sticks are the same. What changed is who else wants the chips.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "computer memory ram closeup",
+          "duration_weight": 2
+        },
+        {
+          "kind": "chart",
+          "cue": "Samsung raised its price",
+          "duration_weight": 2,
+          "chart": {
+            "title": "Samsung 32GB DDR5 module price",
+            "labels": [
+              "Sept 2025",
+              "After the hike"
+            ],
+            "values": [
+              149,
+              239
+            ],
+            "fmt": "${:.0f}",
+            "source": "Network World / Reuters"
+          }
+        },
+        {
+          "kind": "text_card",
+          "text": "PC memory contract prices\nQ1 2026: more than doubled",
+          "cue": "contract prices for PC memory",
+          "duration_weight": 1.6
+        }
+      ]
+    },
+    {
+      "title": "What RAM does",
+      "narration": "First, what are we even talking about? RAM is your computer's workspace. Your files sit on storage, but the programs you are using right now, every browser tab, every game, every spreadsheet, are held in memory so the processor can reach them instantly. The most common kind is called DRAM. It stores each bit as a tiny electrical charge that leaks away and has to be refreshed constantly. It is simple and cheap to make, which is why it ended up in everything: PCs, phones, cars and servers. Anything that thinks needs it.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "computer motherboard ram slots",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "RAM = your computer's workspace",
+          "cue": "Your files sit on storage",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "wikimedia",
+          "query": "DRAM memory module",
+          "cue": "The most common kind is called DRAM",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "Three companies",
+      "narration": "Almost all of the world's memory comes from three companies: Samsung, SK hynix and Micron. When they change what they build, everyone feels it. And in the last two years, they have changed what they build. The most profitable product in the industry is no longer the memory in your laptop. It is the memory inside AI accelerators.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "semiconductor factory clean room",
+          "duration_weight": 2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "DRAM chip wafer",
+          "cue": "The most profitable product",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "The HBM trade-off",
+      "narration": "That memory is called high bandwidth memory, or HBM. It is made of ordinary DRAM chips, stacked on top of each other and packed right next to the processor. Here is the catch. HBM uses more of the factory's silicon than regular memory does. So every wafer turned into HBM is a wafer that does not become a stick of RAM. The same factories, the same machines, a different customer. And the AI customers pay more. Building a new memory factory takes years and billions of dollars, so supply cannot simply grow to meet demand.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "data center server racks",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "1 wafer → HBM\n= less wafer left for RAM",
+          "cue": "Here is the catch",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "chip manufacturing machine",
+          "cue": "Building a new memory factory",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "Sold out",
+      "narration": "The numbers show how fast this moved. Bloomberg reports that spot prices for some DRAM jumped nearly seven hundred percent in a year. SK hynix told investors that its memory capacity was essentially sold out for 2026. And Micron, one of the three, has stepped out of the consumer memory market and retired its Crucial brand to focus on enterprise and AI customers. When one of three suppliers leaves a market, the shortage is not temporary. It is structural.",
+      "scenes": [
+        {
+          "kind": "text_card",
+          "text": "DRAM spot prices\nup nearly 700% in some cases\nBloomberg",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "SK hynix: capacity\n\"essentially sold out\" for 2026",
+          "cue": "SK hynix told investors",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "Micron exits consumer memory\nCrucial brand retired",
+          "cue": "And Micron",
+          "duration_weight": 1.8
+        }
+      ]
+    },
+    {
+      "title": "What it costs",
+      "narration": "Here is what that looks like on a receipt. Counterpoint's tracker showed memory prices rising eighty to ninety percent quarter on quarter in the first quarter of 2026. TrendForce's figure for PC memory was even higher, more than one hundred percent. Tom's Hardware reported that sixty-four gigabytes of DDR5 was costing more than a PlayStation 5 in some cases. One PC maker, CyberPowerPC, told customers that memory prices had risen five hundred percent. These figures do not all measure the same thing. Contract prices, spot prices and shop prices differ. But they all point the same way.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "pc components shop price tag",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Memory prices, Q1 2026\nCounterpoint: +80–90% QoQ\nTrendForce (PC DRAM): +105–110%",
+          "cue": "Counterpoint's tracker",
+          "duration_weight": 2.4
+        },
+        {
+          "kind": "text_card",
+          "text": "64GB of DDR5 costing more than a PS5\nin some cases (Tom's Hardware)",
+          "cue": "Tom's Hardware reported",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "Contract ≠ spot ≠ shop price",
+          "cue": "These figures do not all measure",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "The ripple effect",
+      "narration": "This is the second-order effect, and it reaches well beyond PC builders. Phones need memory. Consoles need memory. Handheld gaming PCs need memory. Valve said its Steam Deck was out of stock because of memory and storage shortages. Budget phones suffer most, because memory is a much bigger share of their cost. In an earlier Second Order video, we covered one result: in Africa, sales of phones under one hundred dollars fell by a third in a single quarter, according to Omdia. AI did not set out to make your next gadget more expensive. It simply outbid you.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "smartphone shop display",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Steam Deck out of stock\n\"memory and storage shortages\"",
+          "cue": "Valve said",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "Africa, Q2 2026\nphones under $100: sales down a third (Omdia)",
+          "cue": "In an earlier Second Order video",
+          "duration_weight": 2
+        },
+        {
+          "kind": "pexels_video",
+          "query": "gaming pc building",
+          "cue": "AI did not set out",
+          "duration_weight": 2
+        }
+      ]
+    },
+    {
+      "title": "We have seen this before",
+      "narration": "Memory has always been a boom and bust business. Prices spike, the makers build more, supply overshoots, and prices crash. There was even a darker chapter. In the early 2000s, Samsung and Hynix pleaded guilty to fixing DRAM prices. This time, the difference is the buyer. AI companies are paying more than consumers ever did, and the makers' profits show it. SK hynix reported an operating margin of seventy-six percent in the second quarter of 2026.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "stock exchange trading floor",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Early 2000s: Samsung and Hynix\npleaded guilty to DRAM price-fixing",
+          "cue": "In the early 2000s",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "SK hynix operating margin\nQ2 2026: 76%",
+          "cue": "SK hynix reported an operating margin",
+          "duration_weight": 1.8
+        }
+      ]
+    },
+    {
+      "title": "How long it lasts",
+      "narration": "So when does it end? Nobody knows, and the forecasts keep moving. The chief executive of memory maker Team Group said on November second that the shortage had not peaked, with the tightest stretch running from the end of this year into mid 2027. New factories are coming, but Micron's newest one is not expected to start operating until 2028. There is also a lawsuit accusing the big three of restricting supply on purpose. That is an allegation, and it has not been proven. What we can say is that this is not a blip. If you need memory, buy what you need, not what you might need. And remember that when AI is the buyer, the rest of us are the second order.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "stock market screen charts",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Worst stretch: Q4 2026 to Q2 2027\nTeam Group CEO, 2 Nov 2026",
+          "cue": "The chief executive of memory maker",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "Lawsuit alleges supply restriction\nAllegation — not proven",
+          "cue": "There is also a lawsuit",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "text_card",
+          "text": "SECOND ORDER\nWhy Is RAM So Expensive?",
+          "cue": "What we can say is that",
+          "duration_weight": 1.5
+        }
+      ]
+    }
+  ],
+  "thumbnail_text": "RAM PRICES\nDOUBLED",
+  "logo": "assets/brand/second_order_overlay.png",
+  "end_card": "assets/brand/second_order_overlay.png",
+  "end_card_seconds": 3.0,
+  "thumbnail_icon": "ram"
+}

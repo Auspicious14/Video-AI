@@ -126,3 +126,13 @@ shorter ones). Estimated length in `--dry-run` assumes 150 words per minute.
 
 See `examples/production.example.json` for a full ~85 s sample. Tests:
 `python3 -m pytest -q tests/test_plan_mode.py`.
+
+## Packaging (upload-ready output)
+
+Optional plan fields: `thumbnail_text` (2-4 words, `\n` for line breaks), `logo` (transparent PNG for the thumbnail
+corner mark), `end_card` + `end_card_seconds` (logo shown after the narration), and `music` (bed that loops, fades,
+and ducks under the voice). Paths resolve against the plan's folder, its parent, then the current directory.
+
+A render writes next to the video: `<out>.youtube.json` (title, description with chapters, sources and credits,
+tags, category), `<out>.description.txt`, three thumbnails `<out>_thumb_A/B/C.png`, and `<out>.credits.json`.
+Tune the music level with `MUSIC_LEVEL` in `services/plan_mode/packaging.py`.
