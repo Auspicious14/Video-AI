@@ -248,5 +248,18 @@
   "thumbnail_icon": "usbc",
   "thumbnail_stat": "0.48 vs 80 Gbps",
   "thumbnail_image": "wikimedia:File:USB Type-C Cable - iPad USB-C Charger (45640822114).jpg",
-  "thumbnail_inset": "wikimedia:USB Type-C receptacle"
+  "thumbnail_inset": "wikimedia:USB Type-C receptacle",
+  "full_video_url": "",
+  "shorts": [
+    {
+      "section": "Cold open",
+      "title": "Same USB-C port, 160x speed gap",
+      "cta": "Full video: Why USB-C Still Doesn't Just Work"
+    },
+    {
+      "section": "Why you cannot tell",
+      "title": "You can't tell a fast USB-C cable by looking",
+      "cta": "Full video: Why USB-C Still Doesn't Just Work"
+    }
+  ]
 }

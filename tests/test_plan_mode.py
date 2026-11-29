@@ -421,3 +421,27 @@ def test_wikimedia_query_shortens_until_it_finds_something():
 
     out = asyncio.run(_candidates(P(), "cleanroom semiconductor fab wafers", False))
     assert out and len(seen) == 3
+
+
+def test_short_plans_are_valid_vertical_single_section_cuts():
+    import json
+    from pathlib import Path
+
+    from services.plan_mode.schema import ProductionPlan
+    from services.plan_mode.shorts import build_short_plans
+
+    raw = json.loads(Path("episodes/ep02_ram.json").read_text())
+    shorts = build_short_plans(raw, "ep02_ram")
+    assert len(shorts) == len(raw["shorts"]) >= 2
+    for stem, plan in shorts:
+        p = ProductionPlan.model_validate(plan)
+        assert p.aspect_ratio == "9:16" and len(p.sections) == 1 and not p.shorts
+        assert p.end_card is None and not p.thumbnail_text
+        assert "#Shorts" in p.description and raw["full_video_url"] in p.description
+        assert p.sections[0].word_count / 2.6 < 60  # under a minute
+    try:
+        build_short_plans({"sections": [], "shorts": [{"section": "x", "title": "t"}]}, "e")
+    except ValueError as exc:
+        assert "unknown section" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("unknown section must fail")

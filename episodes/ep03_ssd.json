@@ -288,5 +288,18 @@
   "thumbnail_icon": "ssd",
   "thumbnail_stat": "+303%",
   "thumbnail_image": "wikimedia:M.2 NVMe solid-state drive",
-  "thumbnail_inset": "wikimedia:server room racks"
+  "thumbnail_inset": "wikimedia:server room racks",
+  "full_video_url": "",
+  "shorts": [
+    {
+      "section": "Cold open",
+      "title": "Why your SSD just got 4x more expensive",
+      "cta": "Full video: Why AI Is Making SSDs Expensive"
+    },
+    {
+      "section": "Why you feel it",
+      "title": "Why a data centre story raises your laptop's price",
+      "cta": "Full video: Why AI Is Making SSDs Expensive"
+    }
+  ]
 }

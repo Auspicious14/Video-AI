@@ -277,5 +277,18 @@
   "thumbnail_icon": "ram",
   "thumbnail_stat": "$149 → $239",
   "thumbnail_image": "wikimedia:File:Micron MTC40F204681RC48BA1R 20240407 076.jpg",
-  "thumbnail_inset": "wikimedia:supercomputer"
+  "thumbnail_inset": "wikimedia:supercomputer",
+  "full_video_url": "https://youtu.be/56RlxAT-ff8",
+  "shorts": [
+    {
+      "section": "Cold open",
+      "title": "Your RAM now costs double. Here's why",
+      "cta": "Full video: Why Is RAM So Expensive?"
+    },
+    {
+      "section": "Three companies",
+      "title": "Only 3 companies make almost all the world's RAM",
+      "cta": "Full video: Why Is RAM So Expensive?"
+    }
+  ]
 }

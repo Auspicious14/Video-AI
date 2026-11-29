@@ -1,0 +1,74 @@
+{
+  "title": "Why your SSD just got 4x more expensive",
+  "description": "Why your SSD just got 4x more expensive. A one-minute cut from the full Second Order video.\n\nSources:\nNotebookcheck — 256GB TLC SSD contract price $134.20 in Q3 2026 vs $33.30 a year earlier (contract, not retail): https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html\nTrendForce News — Nvidia Vera Rubin CMX flash layer between HBM and network storage: https://www.trendforce.com/news/?p=62773\nTom's Hardware — Sandisk to double enterprise 3D NAND price in Q1 2026 (Nomura): https://www.tomshardware.com/pc-components/ssds/sandisk-to-double-price-of-3d-nand-for-enterprise-ssds-in-q1-2026-hyperscalers-to-pay-top-dollar-for-storage-as-ai-continues-to-roll\nTech Insider (TrendForce data) — Q4 2026 NAND +15-20%, enterprise SSD +23-28%, enterprise SSD bit demand +80%: https://tech-insider.org/nand-shortage-ssd-prices-2026/\nTrendForce News — memory makers prioritise HBM, server DDR5 and enterprise QLC SSDs (12 Nov 2026): https://www.trendforce.com/news/?p=66528\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "SSD prices",
+    "NAND flash",
+    "AI",
+    "Nvidia",
+    "Vera Rubin",
+    "KV cache",
+    "storage shortage",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Why your SSD just got 4x more expensive",
+  "cta": "Full video: Why AI Is Making SSDs Expensive",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "",
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "In the third quarter of 2025, a basic 256 gigabyte solid state drive had a contract price of about thirty-three dollars. A year later, it was about one hundred and thirty-four. That is according to a price report covered by Notebookcheck, and it is a contract price, not what you see at the shop. But the direction is clear. First, AI came for your memory. Now it is coming for your storage.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "solid state drive computer",
+          "duration_weight": 2
+        },
+        {
+          "kind": "chart",
+          "cue": "about thirty-three dollars",
+          "duration_weight": 2.2,
+          "chart": {
+            "title": "256GB TLC SSD, contract price",
+            "labels": [
+              "Q3 2025",
+              "Q3 2026"
+            ],
+            "values": [
+              33.3,
+              134.2
+            ],
+            "fmt": "${:.2f}",
+            "source": "Notebookcheck (contract, not retail)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html",
+            "headline": "SSD prices explode by 303 % in a year as AI fuels NAND flash shortage",
+            "outlet": "Notebookcheck",
+            "date": "25 Oct 2026",
+            "highlight": "303 %"
+          },
+          "cue": "That is according to a price report"
+        },
+        {
+          "kind": "text_card",
+          "text": "Contract price,\nnot shop price",
+          "cue": "it is a contract price",
+          "duration_weight": 1.4
+        }
+      ]
+    }
+  ]
+}

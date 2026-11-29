@@ -1,0 +1,74 @@
+{
+  "title": "Your RAM now costs double. Here's why",
+  "description": "Your RAM now costs double. Here's why. A one-minute cut from the full Second Order video.\n\nFull video: https://youtu.be/56RlxAT-ff8\n\nSources:\nBloomberg — AI memory chip shortage (DRAM spot prices up nearly 700% in some cases): https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage/\nNetwork World — Samsung 32GB DDR5 module $149 to $239; SK hynix capacity sold out for 2026; Micron exits consumer: https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html\nTom's Hardware — HBM uses more wafer space than commodity memory: https://www.tomshardware.com/pc-components/dram/nvidias-demand-for-lpddr5x-could-double-smartphone-and-server-memory-prices-in-2026-seismic-shift-means-even-smartphone-class-memory-isnt-safe-from-ai-induced-crunch\nCounterpoint via GamesBeat — memory prices up 80-90% quarter on quarter in Q1 2026: https://gamesbeat.com/?p=316290\nTech Insider (TrendForce data) — PC DRAM contract prices up 105-110% in Q1 2026: https://tech-insider.org/ddr5-ram-prices-2026/\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf\nTechSpot — lawsuit alleging DRAM supply restriction (allegation, not proven): https://www.techspot.com/news/112934-ram-prices-expected-rise-another-40-50-q3.html\nTech Insider — Team Group CEO outlook, Micron fab timing: https://tech-insider.org/?p=52292\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "RAM prices",
+    "DDR5",
+    "memory shortage",
+    "AI",
+    "HBM",
+    "Samsung",
+    "SK hynix",
+    "Micron",
+    "PC building",
+    "tech economics"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Your RAM now costs double. Here's why",
+  "cta": "Full video: Why Is RAM So Expensive?",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "https://youtu.be/56RlxAT-ff8",
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "A thirty-two gigabyte stick of DDR5 memory used to cost about one hundred and fifty dollars. In September 2025, Samsung raised its price to two hundred and thirty-nine. And that was only the start. In the first quarter of 2026, contract prices for PC memory rose by more than a hundred percent in just three months. Nothing about your computer changed. The sticks are the same. What changed is who else wants the chips.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "computer memory ram closeup",
+          "duration_weight": 2
+        },
+        {
+          "kind": "chart",
+          "cue": "Samsung raised its price",
+          "duration_weight": 2,
+          "chart": {
+            "title": "Samsung 32GB DDR5 module price",
+            "labels": [
+              "Sept 2025",
+              "After the hike"
+            ],
+            "values": [
+              149,
+              239
+            ],
+            "fmt": "${:.0f}",
+            "source": "Network World / Reuters"
+          }
+        },
+        {
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html",
+            "headline": "Samsung warns of memory shortages driving industry-wide price surge in 2026",
+            "outlet": "Network World",
+            "date": "7 Jan 2026",
+            "highlight": "price surge"
+          },
+          "cue": "And that was only the start"
+        },
+        {
+          "kind": "text_card",
+          "text": "PC memory contract prices\nQ1 2026: more than doubled",
+          "cue": "contract prices for PC memory",
+          "duration_weight": 1.6
+        }
+      ]
+    }
+  ]
+}

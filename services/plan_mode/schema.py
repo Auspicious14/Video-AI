@@ -141,6 +141,14 @@ class Section(_Strict):
         return len(self.narration.split())
 
 
+class ShortSpec(_Strict):
+    """One YouTube Short cut from a section of this plan (see make_shorts.py)."""
+
+    section: str = Field(..., description="Title of the section to turn into a Short")
+    title: str = Field(..., min_length=1, max_length=100)
+    cta: str = Field("Full video on the channel", description="Text shown over the last seconds")
+
+
 class ProductionPlan(_Strict):
     title: str = Field(..., min_length=1)
     description: str = ""
@@ -151,6 +159,8 @@ class ProductionPlan(_Strict):
     hook: str = Field("", description="Optional text overlaid for the first 3 seconds")
     cta: str = Field("", description="Optional text overlaid for the last 5 seconds")
     subtitles: bool = True
+    full_video_url: str = Field("", description="Link to the published full video (used in Shorts descriptions)")
+    shorts: list[ShortSpec] = Field(default_factory=list, description="Shorts to cut from this plan's sections")
     thumbnail_text: str = Field("", description="2-4 words for the thumbnail (use \\n for line breaks); "
                                 "empty = no thumbnails are made")
     thumbnail_icon: str = Field("", description="Fallback graphic when no photo: ram | ssd | usbc")

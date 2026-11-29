@@ -1,0 +1,44 @@
+{
+  "title": "Only 3 companies make almost all the world's RAM",
+  "description": "Only 3 companies make almost all the world's RAM. A one-minute cut from the full Second Order video.\n\nFull video: https://youtu.be/56RlxAT-ff8\n\nSources:\nBloomberg — AI memory chip shortage (DRAM spot prices up nearly 700% in some cases): https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage/\nNetwork World — Samsung 32GB DDR5 module $149 to $239; SK hynix capacity sold out for 2026; Micron exits consumer: https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html\nTom's Hardware — HBM uses more wafer space than commodity memory: https://www.tomshardware.com/pc-components/dram/nvidias-demand-for-lpddr5x-could-double-smartphone-and-server-memory-prices-in-2026-seismic-shift-means-even-smartphone-class-memory-isnt-safe-from-ai-induced-crunch\nCounterpoint via GamesBeat — memory prices up 80-90% quarter on quarter in Q1 2026: https://gamesbeat.com/?p=316290\nTech Insider (TrendForce data) — PC DRAM contract prices up 105-110% in Q1 2026: https://tech-insider.org/ddr5-ram-prices-2026/\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf\nTechSpot — lawsuit alleging DRAM supply restriction (allegation, not proven): https://www.techspot.com/news/112934-ram-prices-expected-rise-another-40-50-q3.html\nTech Insider — Team Group CEO outlook, Micron fab timing: https://tech-insider.org/?p=52292\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "RAM prices",
+    "DDR5",
+    "memory shortage",
+    "AI",
+    "HBM",
+    "Samsung",
+    "SK hynix",
+    "Micron",
+    "PC building",
+    "tech economics"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Only 3 companies make almost all the world's RAM",
+  "cta": "Full video: Why Is RAM So Expensive?",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "https://youtu.be/56RlxAT-ff8",
+  "sections": [
+    {
+      "title": "Three companies",
+      "narration": "Almost all of the world's memory comes from three companies: Samsung, SK hynix and Micron. When they change what they build, everyone feels it. And in the last two years, they have changed what they build. The most profitable product in the industry is no longer the memory in your laptop. It is the memory inside AI accelerators.",
+      "scenes": [
+        {
+          "kind": "wikimedia",
+          "query": "cleanroom semiconductor",
+          "duration_weight": 2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "File:12-inch silicon wafer.jpg",
+          "cue": "The most profitable product",
+          "duration_weight": 2
+        }
+      ]
+    }
+  ]
+}

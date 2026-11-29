@@ -148,3 +148,11 @@ Tune the music level with `MUSIC_LEVEL` in `services/plan_mode/packaging.py`.
   graphic style (`thumbnail_icon`) is used.
 - `.github/workflows/preview.yml` builds these for every plan on GitHub's servers and commits them to the
   `previews` branch, so they can be checked from a phone.
+
+## Shorts
+
+Add a `shorts` list to an episode plan (`section`, `title`, optional `cta`) and set `full_video_url`.
+`python make_shorts.py episodes/ep02_ram.json` writes one 9:16 plan per entry
+(`episodes/ep02_ram_short_<section>.json`); render each with `generate_from_plan.py` like any plan.
+A Short reuses its section's voice, music, photos, charts and news cards, drops the end card and
+thumbnails, and links back to the full video in its description.

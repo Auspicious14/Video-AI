@@ -1,0 +1,49 @@
+{
+  "title": "Why a data centre story raises your laptop's price",
+  "description": "Why a data centre story raises your laptop's price. A one-minute cut from the full Second Order video.\n\nSources:\nNotebookcheck — 256GB TLC SSD contract price $134.20 in Q3 2026 vs $33.30 a year earlier (contract, not retail): https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html\nTrendForce News — Nvidia Vera Rubin CMX flash layer between HBM and network storage: https://www.trendforce.com/news/?p=62773\nTom's Hardware — Sandisk to double enterprise 3D NAND price in Q1 2026 (Nomura): https://www.tomshardware.com/pc-components/ssds/sandisk-to-double-price-of-3d-nand-for-enterprise-ssds-in-q1-2026-hyperscalers-to-pay-top-dollar-for-storage-as-ai-continues-to-roll\nTech Insider (TrendForce data) — Q4 2026 NAND +15-20%, enterprise SSD +23-28%, enterprise SSD bit demand +80%: https://tech-insider.org/nand-shortage-ssd-prices-2026/\nTrendForce News — memory makers prioritise HBM, server DDR5 and enterprise QLC SSDs (12 Nov 2026): https://www.trendforce.com/news/?p=66528\nGamersNexus — Steam Deck out of stock citing memory and storage shortages: https://gamersnexus.net/features/ssds-wtf\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "SSD prices",
+    "NAND flash",
+    "AI",
+    "Nvidia",
+    "Vera Rubin",
+    "KV cache",
+    "storage shortage",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Why a data centre story raises your laptop's price",
+  "cta": "Full video: Why AI Is Making SSDs Expensive",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "",
+  "sections": [
+    {
+      "title": "Why you feel it",
+      "narration": "So why does a data centre story change the price of your laptop's drive? Because the factories are shared. TrendForce reports that Samsung, SK hynix and Micron are prioritising their advanced capacity for AI memory, server memory and enterprise SSDs, which indirectly limits supply for consumer products. To be fair, consumer prices have moved less than enterprise prices so far. But the pressure is there. Valve said the Steam Deck was out of stock because of memory and storage shortages.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "laptop repair upgrade",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Shared factories:\nenterprise first, consumer second",
+          "cue": "Because the factories are shared",
+          "duration_weight": 2
+        },
+        {
+          "kind": "text_card",
+          "text": "Steam Deck out of stock\n\"memory and storage shortages\"",
+          "cue": "Valve said the Steam Deck",
+          "duration_weight": 1.6
+        }
+      ]
+    }
+  ]
+}

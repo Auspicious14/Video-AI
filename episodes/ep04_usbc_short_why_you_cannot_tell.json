@@ -1,0 +1,54 @@
+{
+  "title": "You can't tell a fast USB-C cable by looking",
+  "description": "You can't tell a fast USB-C cable by looking. A one-minute cut from the full Second Order video.\n\nSources:\nIgor's Lab — the EU rule standardises the connector, not speed or power: https://www.igorslab.de/en/usb-c-and-cable-clutter-why-the-supposed-standard-often-isnt-one/\nCadence — EU timeline: phones, tablets, cameras by end of 2024, laptops from spring 2026: https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/usb-c-the-least-standard-standard-ever\nAcroname — USB-C cable names and data rates: https://acroname.com/blog/cable-shopping-guide-why-are-usb-c-cable-names-so-confusing\nTV Technology — no markings to tell USB 2.0 from USB4 v2.0 cables, 480 Mbps to 80 Gbps: https://www.tvtechnology.com/opinion/here-we-go-againhigher-usb-c-speed-with-confusion-everywhere\nheise — USB4 v2.0 80 Gbps / 240 W vs Thunderbolt 5 (140 W guaranteed): https://heise.de/-10242723\nAltium — EU Commission due to report by 28 Dec 2026 on extending the rules to cables: https://resources.altium.com/es/p/after-eu-laptop-charger-deadline-usb-c-becomes-design-baseline\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "USB-C",
+    "USB4",
+    "Thunderbolt",
+    "EU common charger",
+    "cables",
+    "tech explained",
+    "USB-IF",
+    "tech economics"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "You can't tell a fast USB-C cable by looking",
+  "cta": "Full video: Why USB-C Still Doesn't Just Work",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "",
+  "sections": [
+    {
+      "title": "Why you cannot tell",
+      "narration": "The worst part is that you often cannot see any of this. One trade publication points out that there are no markings that let the human eye tell whether a cable is USB 2.0, USB4 or USB4 version 2. Certification logos exist, and they help, but certified cables are often not clearly labeled, and the ports on computers are often not labeled at all. So a cable that fits perfectly can still be the bottleneck.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "hand plugging cable into laptop port",
+          "duration_weight": 2
+        },
+        {
+          "kind": "news",
+          "duration_weight": 2.2,
+          "news": {
+            "url": "https://www.tvtechnology.com/opinion/here-we-go-againhigher-usb-c-speed-with-confusion-everywhere",
+            "headline": "Here We Go Again—Higher USB-C Speed With Confusion Everywhere",
+            "outlet": "TV Tech",
+            "date": "5 Oct 2022",
+            "highlight": "Confusion Everywhere"
+          },
+          "cue": "there are no markings"
+        },
+        {
+          "kind": "pexels_video",
+          "query": "slow file transfer progress bar",
+          "cue": "So a cable that fits perfectly",
+          "duration_weight": 1.8
+        }
+      ]
+    }
+  ]
+}
