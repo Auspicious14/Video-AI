@@ -24,6 +24,9 @@ PREVIEW_KINDS = {VisualKind.NEWS, VisualKind.WIKIMEDIA, VisualKind.URL}
 async def main(plan_file: str, out_dir: str) -> None:
     plan_path = Path(plan_file).resolve()
     plan = load_plan(plan_path)
+    from services.renderer import dimensions_for_aspect_ratio
+
+    W, H = dimensions_for_aspect_ratio(plan.aspect_ratio)
     out = Path(out_dir)
     work = out / "_work"
     work.mkdir(parents=True, exist_ok=True)
@@ -35,7 +38,7 @@ async def main(plan_file: str, out_dir: str) -> None:
             if sc.kind not in PREVIEW_KINDS:
                 continue
             rs = await resolve_scene(sc, section_title=sec.title, index=idx, work_dir=work, plan_dir=plan_path.parent,
-                                     width=1920, height=1080, used_urls=set())
+                                     width=W, height=H, used_urls=set())
             dest = out / f"scene_{idx:03d}_{sc.kind.value}{rs.path.suffix if not rs.is_video else '.mp4'}"
             shutil.copy(rs.path, dest)
             report.append({"scene": idx, "section": sec.title, "kind": sc.kind.value, "source": rs.source,

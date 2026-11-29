@@ -225,7 +225,8 @@ def render_chart_clip(
     ]
 
     title_font = _find_font(max(40, int(height * 0.052)))
-    label_font = _find_font(max(32, int(height * 0.040)))
+    portrait = height > width
+    label_font = _find_font(max(32, int((width if portrait else height) * 0.040)))
     value_font = _find_font(max(44, int(height * 0.062)))
     source_font = _find_font(max(24, int(height * 0.026)))
 
@@ -244,7 +245,7 @@ def render_chart_clip(
     chart_top = ty + int(height * 0.02)
     chart_bottom = int(height * 0.71)           # subtitles live below ~0.80: keep clear
     source_y = int(height * 0.745)
-    cat_h = int(label_font.size * 1.5)          # space reserved for category labels
+    cat_h = int(label_font.size * (2.6 if portrait else 1.5))  # room for category labels (2 lines when tall)
     plot_top, plot_bottom = chart_top, chart_bottom - cat_h
 
     has_neg = any(v < 0 for v in values)

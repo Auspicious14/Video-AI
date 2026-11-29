@@ -160,6 +160,8 @@ def render_card(article: Article, out_png: Path, width: int, height: int, lead_i
     """Paper-style article card on the brand background, slightly tilted, with a soft shadow."""
     from PIL import Image, ImageDraw, ImageFilter
 
+    if height > width:
+        return _render_card_portrait(article, out_png, width, height, lead_image)
     S = width / 1920
     bg = Image.new("RGBA", (width, height), (22, 23, 28, 255))
     cw, ch = int(1560 * S), int(820 * S)
@@ -216,6 +218,72 @@ def render_card(article: Article, out_png: Path, width: int, height: int, lead_i
     # footer: the domain, like a browser bar
     f = _font(int(28 * S))
     d.text((pad, ch - pad - int(10 * S)), article.domain, font=f, fill=(120, 122, 130))
+
+    card = card.rotate(-1.2, expand=True, resample=Image.BICUBIC)
+    shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    shadow.putalpha(card.split()[3].filter(ImageFilter.GaussianBlur(int(24 * S))).point(lambda v: int(v * 0.6)))
+    x, y0 = (width - card.width) // 2, (height - card.height) // 2
+    bg.alpha_composite(shadow, (x + int(14 * S), y0 + int(22 * S)))
+    bg.alpha_composite(card, (x, y0))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    bg.convert("RGB").save(out_png)
+    return out_png
+
+
+def _render_card_portrait(article: Article, out_png: Path, width: int, height: int,
+                          lead_image: Path | None = None) -> Path:
+    """Vertical (Shorts) layout: masthead, lead photo across the top, big headline underneath."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    S = width / 1080
+    bg = Image.new("RGBA", (width, height), (22, 23, 28, 255))
+    cw, ch = int(width * 0.90), int(height * 0.58)
+    card = Image.new("RGBA", (cw, ch), PAPER + (255,))
+    d = ImageDraw.Draw(card)
+    pad = int(48 * S)
+
+    d.text((pad, pad), (article.outlet or article.domain).upper(), font=_font(int(44 * S)), fill=INK)
+    y = pad + int(70 * S)
+    if article.date:
+        d.text((pad, y), article.date, font=_font(int(30 * S)), fill=(110, 112, 120))
+        y += int(44 * S)
+    d.rectangle((pad, y, cw - pad, y + max(2, int(4 * S))), fill=INK)
+    y += int(32 * S)
+
+    if lead_image:
+        try:
+            im = Image.open(lead_image).convert("RGB")
+            iw, ih = cw - 2 * pad, int(ch * 0.36)
+            r = max(iw / im.width, ih / im.height)
+            im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+            im = im.crop(((im.width - iw) // 2, (im.height - ih) // 2, (im.width - iw) // 2 + iw,
+                          (im.height - ih) // 2 + ih))
+            card.paste(im, (pad, y))
+            y += ih + int(36 * S)
+        except Exception:  # noqa: BLE001
+            pass
+
+    max_w, max_h = cw - 2 * pad, ch - y - pad - int(60 * S)
+    size = int(78 * S)
+    while True:
+        font = _font(size, serif=True)
+        lines = _wrap(d, article.headline, font, max_w)
+        lh = int(size * 1.2)
+        if lh * len(lines) <= max_h or size < 28:
+            break
+        size -= 4
+    hl = article.highlight.lower().strip()
+    for line in lines:
+        if hl:
+            for word in line.split():
+                w = word.lower().strip(",.:;—-\"'")
+                if w and w in hl.split():
+                    x0 = pad + d.textlength(line[: line.find(word)], font=font)
+                    d.rectangle((x0 - 6 * S, y + size * 0.18, x0 + d.textlength(word, font=font) + 6 * S,
+                                 y + size * 1.12), fill=MARKER)
+        d.text((pad, y), line, font=font, fill=INK)
+        y += lh
+    d.text((pad, ch - pad - int(14 * S)), article.domain, font=_font(int(28 * S)), fill=(120, 122, 130))
 
     card = card.rotate(-1.2, expand=True, resample=Image.BICUBIC)
     shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
