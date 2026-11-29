@@ -96,7 +96,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "SK hynix memory chip",
+          "query": "semiconductor fab cleanroom wafers",
           "duration_weight": 2
         },
         {
@@ -113,7 +113,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "High Bandwidth Memory HBM",
+          "query": "GPU package HBM memory stacks interposer",
           "duration_weight": 2
         },
         {
@@ -276,6 +276,6 @@
   "end_card_seconds": 3.0,
   "thumbnail_icon": "ram",
   "thumbnail_stat": "$149 → $239",
-  "thumbnail_image": "wikimedia:DDR5 SDRAM module",
+  "thumbnail_image": "wikimedia:File:Micron MTC40F204681RC48BA1R 20240407 076.jpg",
   "thumbnail_inset": "wikimedia:supercomputer"
 }

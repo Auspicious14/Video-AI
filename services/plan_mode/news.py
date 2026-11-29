@@ -88,6 +88,10 @@ def fetch_image(url: str, dest: Path) -> Path | None:
         return None
 
 
+BLOCK_MARKERS = ("unusual activity", "not a robot", "press & hold", "captcha", "access denied", "just a moment",
+                 "verify you are human", "enable javascript", "are you a human", "403 forbidden", "attention required")
+
+
 def screenshot(url: str, dest: Path, timeout_ms: int = 25000) -> Path | None:
     """Top of the live article page as an image, for pages that expose no lead photo.
 
@@ -108,6 +112,10 @@ def screenshot(url: str, dest: Path, timeout_ms: int = 25000) -> Path | None:
                 # Hide cookie/consent overlays so the shot shows the article, not a banner.
                 page.add_style_tag(content="[id*='cookie' i],[class*='cookie' i],[id*='consent' i],"
                                            "[class*='consent' i],[id*='onetrust' i]{display:none!important}")
+                body = (page.title() + " " + page.inner_text("body")[:4000]).lower()
+                if any(m in body for m in BLOCK_MARKERS):
+                    logger.warning("screenshot of %s is a bot-check/paywall page; not used", url)
+                    return None
                 page.screenshot(path=str(dest), type="png")
             finally:
                 browser.close()
