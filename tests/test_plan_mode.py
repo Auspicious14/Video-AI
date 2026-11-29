@@ -370,3 +370,35 @@ def test_end_to_end_offline_render_with_fake_tts(isolated_outputs):
         capture_output=True, text=True).stdout)
     assert dur == pytest.approx(5.5, abs=0.6)
     assert result.credits_path.exists()
+
+
+def test_relevant_first_drops_unrelated_commons_hits():
+    from types import SimpleNamespace as NS
+
+    from services.plan_mode.runner import relevant_first
+
+    cands = [NS(title="File:Random circuit board.jpg", description=""),
+             NS(title="File:SK hynix HBM3 chip.jpg", description="memory"),
+             NS(title="File:Memory chip die.jpg", description="")]
+    out = relevant_first(cands, "SK hynix memory chip")
+    assert out[0].title == "File:SK hynix HBM3 chip.jpg"
+    assert all("circuit board" not in c.title for c in out)
+    # nothing relevant -> keep everything rather than return empty
+    assert len(relevant_first([NS(title="File:x.jpg", description="")], "zzzz qqqq")) == 1
+
+
+def test_file_query_pins_exact_commons_file():
+    import asyncio
+
+    from services.plan_mode.runner import _candidates
+
+    class P:
+        name = "wikimedia"
+
+        def fetch_file(self, title, intent):
+            return f"asset:{title}"
+
+        async def search(self, intent, limit=8):  # pragma: no cover
+            raise AssertionError("pinned query must not search")
+
+    assert asyncio.run(_candidates(P(), "File:DDR5 RAM.jpg", False)) == ["asset:File:DDR5 RAM.jpg"]

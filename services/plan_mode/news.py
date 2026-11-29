@@ -88,6 +88,35 @@ def fetch_image(url: str, dest: Path) -> Path | None:
         return None
 
 
+def screenshot(url: str, dest: Path, timeout_ms: int = 25000) -> Path | None:
+    """Top of the live article page as an image, for pages that expose no lead photo.
+
+    Needs Playwright + Chromium (installed on the preview runner). Returns None when it is missing
+    or the page will not load, so the card simply stays text-only.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                page = browser.new_page(viewport={"width": 1280, "height": 720})
+                page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+                page.wait_for_timeout(2500)
+                # Hide cookie/consent overlays so the shot shows the article, not a banner.
+                page.add_style_tag(content="[id*='cookie' i],[class*='cookie' i],[id*='consent' i],"
+                                           "[class*='consent' i],[id*='onetrust' i]{display:none!important}")
+                page.screenshot(path=str(dest), type="png")
+            finally:
+                browser.close()
+        return dest if dest.exists() and dest.stat().st_size > 5000 else None
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("screenshot of %s failed: %s", url, exc)
+        return None
+
+
 def _font(size: int, serif: bool = False):
     from PIL import ImageFont
 

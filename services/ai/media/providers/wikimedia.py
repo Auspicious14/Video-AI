@@ -81,63 +81,10 @@ class WikimediaProvider(MediaProvider):
                 title = item.get("title")
                 if not title:
                     continue
-                info_url = (
-                    "https://commons.wikimedia.org/w/api.php?"
-                    "action=query"
-                    "&prop=imageinfo"
-                    "&iiprop=url|size|mime|extmetadata"
-                    "&format=json"
-                    "&origin=*"
-                    f"&titles={urllib.parse.quote(title)}"
-                )
-                info = requests.get(info_url, headers=HEADERS, timeout=20)
-                info.raise_for_status()
-
-                pages = (
-                    info.json()
-                    .get("query", {})
-                    .get("pages", {})
-                )
-
-                for page in pages.values():
-                    imageinfo = page.get("imageinfo")
-                    if not imageinfo:
-                        continue
-                    img = imageinfo[0]
-                    url = img.get("url")
-                    if not url:
-                        continue
-                    mime = img.get("mime", "")
-                    ALLOWED_MIMES = {"image/jpeg", "image/png", "image/gif", "image/webp"}
-                    if mime.lower() not in ALLOWED_MIMES:
-                        continue
-                    meta = img.get("extmetadata") or {}
-                    licence = (meta.get("LicenseShortName") or {}).get("value", "") or "see file page"
-                    artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
-                    file_page = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
-                    width = img.get("width", 1920)
-                    height = img.get("height", 1080)
-
-                    assets.append(
-                        MediaAsset(
-                            provider_id=title,
-                            title=title,
-                            description=item.get("snippet", ""),
-                            author=artist or "Wikimedia Commons",
-                            preview_url=file_page,
-                            url=url,
-                            provider=self.name,
-                            kind=intent.preferred_asset_kind,  # Fixed: was intent.kind
-                            relevance=.90,
-                            quality=.85,
-                            width=width,
-                            height=height,
-                            aspect_ratio=width / max(height, 1),
-                            freshness=.60,
-                            credibility=.98,
-                            licensing=licence,
-                        )
-                    )
+                try:
+                    assets.extend(self._asset_for(title, item.get("snippet", ""), intent))
+                except Exception as exc:  # noqa: BLE001 - one bad file must not drop the rest
+                    logger.warning("Wikimedia file %s skipped: %s", title, exc)
 
         except Exception as exc:
             logger.warning(
@@ -147,3 +94,51 @@ class WikimediaProvider(MediaProvider):
 
         logger.info(f"[Wikimedia] Returned {len(assets)} assets")
         return assets
+
+    def fetch_file(self, title: str, intent: VisualIntent) -> MediaAsset | None:
+        """Exact Commons file, e.g. 'File:DDR5 RAM.jpg' (a pinned photo). None if missing or not an image."""
+        if not title.lower().startswith("file:"):
+            title = "File:" + title
+        try:
+            found = self._asset_for(title, "", intent)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Wikimedia pinned file %s failed: %s", title, exc)
+            return None
+        return found[0] if found else None
+
+    def _asset_for(self, title: str, snippet: str, intent: VisualIntent) -> list[MediaAsset]:
+        info_url = (
+            "https://commons.wikimedia.org/w/api.php?"
+            "action=query"
+            "&prop=imageinfo"
+            "&iiprop=url|size|mime|extmetadata"
+            "&format=json"
+            "&origin=*"
+            f"&titles={urllib.parse.quote(title)}"
+        )
+        info = requests.get(info_url, headers=HEADERS, timeout=20)
+        info.raise_for_status()
+        out: list[MediaAsset] = []
+        for page in info.json().get("query", {}).get("pages", {}).values():
+            imageinfo = page.get("imageinfo")
+            if not imageinfo:
+                continue
+            img = imageinfo[0]
+            url = img.get("url")
+            if not url or (img.get("mime", "").lower() not in {"image/jpeg", "image/png", "image/gif", "image/webp"}):
+                continue
+            meta = img.get("extmetadata") or {}
+            licence = (meta.get("LicenseShortName") or {}).get("value", "") or "see file page"
+            artist = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
+            file_page = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+            width = img.get("width", 1920)
+            height = img.get("height", 1080)
+            out.append(MediaAsset(
+                provider_id=title, title=title, description=snippet,
+                author=artist or "Wikimedia Commons", preview_url=file_page, url=url,
+                provider=self.name, kind=intent.preferred_asset_kind,
+                relevance=.90, quality=.85, width=width, height=height,
+                aspect_ratio=width / max(height, 1), freshness=.60, credibility=.98,
+                licensing=licence,
+            ))
+        return out

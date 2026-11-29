@@ -32,7 +32,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           grep -viE "^\s*(torch|pykokoro)" requirements.txt > /tmp/req.txt
-          pip install -q -r /tmp/req.txt opencv-python-headless
+          pip install -q -r /tmp/req.txt opencv-python-headless playwright
+          playwright install --with-deps chromium
       - name: Build previews
         run: |
           mkdir -p /tmp/previews

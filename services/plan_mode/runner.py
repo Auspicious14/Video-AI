@@ -75,6 +75,42 @@ def _intent(query: str, want_video: bool):
     )
 
 
+_STOP = {"the", "and", "for", "with", "from", "that", "this", "image", "photo", "file"}
+
+
+def _keywords(query: str) -> list[str]:
+    return [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) >= 3 and w not in _STOP]
+
+
+def relevant_first(candidates, query: str):
+    """Keep Commons results whose title/description mention the query, best match first.
+
+    Commons search also matches body text, so a hit for "SK hynix memory chip" can be an unrelated
+    board. Candidates sharing no keyword with the query are dropped (only if something relevant is left).
+    """
+    kws = _keywords(query)
+    if not kws:
+        return list(candidates)
+
+    def score(c) -> int:
+        hay = f"{getattr(c, 'title', '')} {getattr(c, 'description', '')}".lower()
+        return sum(1 for k in kws if k in hay)
+
+    scored = sorted(candidates, key=score, reverse=True)
+    good = [c for c in scored if score(c) > 0]
+    return good or list(candidates)
+
+
+async def _candidates(provider, query: str, want_video: bool, limit: int = 8):
+    """Search results for a scene query. A Commons query starting with 'File:' pins that exact file."""
+    intent = _intent(query, want_video)
+    if query.lower().startswith("file:") and hasattr(provider, "fetch_file"):
+        asset = await asyncio.to_thread(provider.fetch_file, query, intent)
+        return [asset] if asset else []
+    found = await provider.search(intent, limit=limit)
+    return relevant_first(found, query) if getattr(provider, "name", "") == "wikimedia" else found
+
+
 def _pick(candidates, used_urls: set[str], want_video: bool):
     """First unused candidate; for images prefer >=1280px wide (old scans look bad)."""
     fresh = [c for c in candidates if c.url not in used_urls]
@@ -144,9 +180,13 @@ async def resolve_scene(
             if not art.headline:
                 raise RuntimeError("no headline from the plan or the page")
             lead = await asyncio.to_thread(news.fetch_image, art.image_url, work_dir / f"news_{index:03d}.img")
+            shot = False
+            if lead is None:  # no lead photo on the page: show the real page itself
+                lead = await asyncio.to_thread(news.screenshot, art.url, work_dir / f"news_{index:03d}_shot.png")
+                shot = lead is not None
             news.render_card(art, work_dir / f"news_{index:03d}.png", width, height, lead)
             credit = {"provider": "news", "url": art.url, "title": art.headline, "author": art.outlet,
-                      "image": art.image_url if lead else ""}
+                      "image": "page screenshot" if shot else (art.image_url if lead else "")}
             return ResolvedScene(work_dir / f"news_{index:03d}.png", False, "news", section_title, scene, credit)
         except Exception as exc:  # noqa: BLE001
             msg = f"scene {index} (news) fell back to a text card: {exc}"
@@ -181,7 +221,7 @@ async def resolve_scene(
             provider = Provider()
             if not provider.is_configured():
                 raise RuntimeError("PEXELS_API_KEY is not set")
-            candidates = await provider.search(_intent(scene.query or "", want_video), limit=8)
+            candidates = await _candidates(provider, scene.query or "", want_video)
             asset = _pick(candidates, used_urls, want_video)
             if asset is None:
                 raise RuntimeError(f"no usable results for query '{scene.query}'")
@@ -216,7 +256,7 @@ async def fetch_image_ref(ref: str, dest: Path, plan_dir: Path) -> Path | None:
         if ref.startswith("wikimedia:"):
             from services.ai.media.providers.wikimedia import WikimediaProvider
 
-            cands = await WikimediaProvider().search(_intent(ref.split(":", 1)[1].strip(), False), limit=8)
+            cands = await _candidates(WikimediaProvider(), ref.split(":", 1)[1].strip(), False)
             asset = _pick(cands, set(), False)
             if asset is None:
                 return None
