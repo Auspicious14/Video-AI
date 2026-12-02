@@ -118,8 +118,8 @@
         },
         {
           "kind": "wikimedia",
-          "query": "Consumer Electronics Show Las Vegas Convention Center",
-          "label": "CES, January 2026: Nvidia",
+          "query": "File:CES 2025 - LVCC 01.jpg",
+          "label": "CES, January: Nvidia",
           "cue": "At CES in January",
           "duration_weight": 1.6
         }
@@ -174,10 +174,10 @@
         },
         {
           "kind": "wikimedia",
-          "query": "NAND flash memory chip",
+          "query": "File:NAND plan.jpg",
           "cue": "Flash means NAND chips",
           "duration_weight": 2,
-          "label": "NAND flash: same chips as your SSD"
+          "label": "NAND flash: the chips in your SSD"
         }
       ]
     },
@@ -265,8 +265,8 @@
           "duration_weight": 2
         },
         {
-          "kind": "wikimedia",
-          "query": "Samsung semiconductor fabrication plant",
+          "kind": "pexels_video",
+          "query": "semiconductor factory clean room",
           "label": "Shared factories: AI first",
           "cue": "Because the factories are shared",
           "duration_weight": 1.8
@@ -291,7 +291,7 @@
         },
         {
           "kind": "wikimedia",
-          "query": "hard disk drive internals",
+          "query": "File:Internal components of Hard disk drive.jpg",
           "label": "Hard drives: now short too",
           "cue": "there is now a hard drive shortage",
           "duration_weight": 1.6

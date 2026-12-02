@@ -32,8 +32,8 @@
           "duration_weight": 2
         },
         {
-          "kind": "wikimedia",
-          "query": "Samsung semiconductor fabrication plant",
+          "kind": "pexels_video",
+          "query": "semiconductor factory clean room",
           "label": "Shared factories: AI first",
           "cue": "Because the factories are shared",
           "duration_weight": 1.8
