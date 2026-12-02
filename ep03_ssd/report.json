@@ -1,0 +1,153 @@
+[
+  {
+    "scene": 3,
+    "section": "Cold open",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_003_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html",
+      "title": "SSD prices explode by 303 % in a year as AI fuels NAND flash shortage",
+      "author": "Notebookcheck",
+      "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/samsung-9100-pro-ssd_01.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 4,
+    "section": "Cold open",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_004_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-bottom PNr\u00b00916.jpg",
+      "author": "D-Kuru",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 5,
+    "section": "What an SSD is",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_005_wikimedia.png",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Samsung_870_QVO_8TB_SATA_2%2C5_Zoll_Internes_Solid_State_Drive_%28SSD%29_%28MZ-77Q8T0BW%29_20211008_SSD023_corr.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Samsung 870 QVO 8TB SATA 2,5 Zoll Internes Solid State Drive (SSD) (MZ-77Q8T0BW) 20211008 SSD023 corr.png",
+      "author": "PantheraLeo1359531",
+      "licensing": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_870_QVO_8TB_SATA_2%2C5_Zoll_Internes_Solid_State_Drive_%28SSD%29_%28MZ-77Q8T0BW%29_20211008_SSD023_corr.png"
+    },
+    "warning": null
+  },
+  {
+    "scene": 11,
+    "section": "From training to inference",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_011_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/CES_2025_-_LVCC_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:CES 2025 - LVCC 01.jpg",
+      "author": "Xuthoria",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3ACES_2025_-_LVCC_01.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 14,
+    "section": "Why AI needs storage",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_014_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+      "author": "C. Spille/pcgameshardware.de",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 18,
+    "section": "Nvidia's answer",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_018_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/NAND_plan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:NAND plan.jpg",
+      "author": "2x910",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3ANAND_plan.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 23,
+    "section": "What the forecasts say",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_023_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.tomshardware.com/pc-components/ssds/sandisk-to-double-price-of-3d-nand-for-enterprise-ssds-in-q1-2026-hyperscalers-to-pay-top-dollar-for-storage-as-ai-continues-to-roll",
+      "title": "SanDisk to double price of 3D NAND for enterprise SSDs in Q1 2026 \u2014 hyperscalers to pay top dollar for storage as AI continues to roll",
+      "author": "Tom's Hardware",
+      "image": "https://cdn.mos.cms.futurecdn.net/Ycy7hK52ELdaFXfeXrDJ23-2560-80.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 30,
+    "section": "Why you feel it",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_030_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+      "author": "Zughy",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 32,
+    "section": "The other storage",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_032_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Internal_components_of_Hard_disk_drive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Internal components of Hard disk drive.jpg",
+      "author": "Imicrokallol",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AInternal_components_of_Hard_disk_drive.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "outputs/media/wikimedia_0fe84c00b5935963.jpg",
+    "inset": "outputs/media/wikimedia_0abb02e9ca66be09.jpg"
+  }
+]

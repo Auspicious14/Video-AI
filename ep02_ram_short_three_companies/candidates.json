@@ -1,0 +1,49 @@
+{
+  "scene_001": {
+    "query": "cleanroom semiconductor",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:How ST designs and manufactures semiconductor devices - screenshot 1.png",
+        "licence": "CC BY 3.0",
+        "author": "STMicroelectronics (original work)\nUna tantum (screenshot)",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHow_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Precision Wafer Processing in a Cleanroom.png",
+        "licence": "CC BY 4.0",
+        "author": "ResearchFrontier",
+        "page": "https://commons.wikimedia.org/wiki/File%3APrecision_Wafer_Processing_in_a_Cleanroom.png"
+      },
+      {
+        "n": 3,
+        "title": "File:Semiconductor clean room.jpg",
+        "licence": "Public domain",
+        "author": "Aileen Devlin/Jefferson Lab from Newport News, USA",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASemiconductor_clean_room.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Ion bombardment units.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Tourbillon",
+        "page": "https://commons.wikimedia.org/wiki/File%3AIon_bombardment_units.JPG"
+      },
+      {
+        "n": 5,
+        "title": "File:Clean room.jpg",
+        "licence": "Public domain",
+        "author": "Uploaded by Duk 08:45, 16 Feb 2005 (UTC)",
+        "page": "https://commons.wikimedia.org/wiki/File%3AClean_room.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Leak Detection Machine.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Intel Free Press",
+        "page": "https://commons.wikimedia.org/wiki/File%3ALeak_Detection_Machine.jpg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "scene": 2,
+    "section": "Why you cannot tell",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_002_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.tvtechnology.com/opinion/here-we-go-againhigher-usb-c-speed-with-confusion-everywhere",
+      "title": "Here We Go Again\u2014Higher USB-C Speed With Confusion Everywhere",
+      "author": "TV Tech",
+      "image": "https://cdn.mos.cms.futurecdn.net/CbfCP2BxhnFgvnDCYZFdZA-2560-75.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "scene": 1,
+    "section": "Three companies",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_001_wikimedia.png",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:How ST designs and manufactures semiconductor devices - screenshot 1.png",
+      "author": "STMicroelectronics (original work)\nUna tantum (screenshot)",
+      "licensing": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AHow_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png"
+    },
+    "warning": null
+  },
+  {
+    "scene": 2,
+    "section": "Three companies",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_002_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/12-inch_silicon_wafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:12-inch silicon wafer.jpg",
+      "author": "Peellden",
+      "licensing": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3A12-inch_silicon_wafer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]

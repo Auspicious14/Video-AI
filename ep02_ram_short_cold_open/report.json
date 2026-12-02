@@ -1,0 +1,26 @@
+[
+  {
+    "scene": 3,
+    "section": "Cold open",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_003_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html",
+      "title": "Samsung warns of memory shortages driving industry-wide price surge in 2026",
+      "author": "Network World",
+      "image": "https://www.networkworld.com/wp-content/uploads/2026/01/4113772-0-59045100-1768410571-RAM-memory-stick-module-exposed-and-sitting-on-a-circuit-board-1.jpg?quality=50&strip=all&w=1024"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]
