@@ -63,10 +63,11 @@
           "cue": "That is according to a price report"
         },
         {
-          "kind": "text_card",
-          "text": "Contract price,\nnot shop price",
-          "cue": "it is a contract price",
-          "duration_weight": 1.4
+          "kind": "wikimedia",
+          "query": "Samsung 980 PRO M.2 SSD",
+          "label": "Next: your SSD",
+          "cue": "Now it is coming for your storage",
+          "duration_weight": 1.6
         }
       ]
     }

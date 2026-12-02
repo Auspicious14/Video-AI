@@ -60,10 +60,11 @@
           "cue": "That is according to a price report"
         },
         {
-          "kind": "text_card",
-          "text": "Contract price,\nnot shop price",
-          "cue": "it is a contract price",
-          "duration_weight": 1.4
+          "kind": "wikimedia",
+          "query": "Samsung 980 PRO M.2 SSD",
+          "label": "Next: your SSD",
+          "cue": "Now it is coming for your storage",
+          "duration_weight": 1.6
         }
       ]
     },
@@ -74,7 +75,8 @@
         {
           "kind": "wikimedia",
           "query": "solid-state drive internals",
-          "duration_weight": 2
+          "duration_weight": 2,
+          "label": "Inside an SSD: NAND flash chips"
         },
         {
           "kind": "text_card",
@@ -84,9 +86,17 @@
         },
         {
           "kind": "pexels_video",
+          "query": "data center storage racks",
+          "label": "Cloud storage leans on QLC",
+          "cue": "which is why big cloud storage",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "pexels_video",
           "query": "semiconductor wafer manufacturing",
           "cue": "NAND is made by many",
-          "duration_weight": 2
+          "duration_weight": 2,
+          "label": "Samsung · SK hynix · Micron · Kioxia"
         }
       ]
     },
@@ -100,16 +110,18 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "Training = a giant one-off job\nInference = every question, every day",
+          "kind": "pexels_video",
+          "query": "data center servers cooling",
+          "label": "Inference: every question, every day",
           "cue": "Inference is different",
-          "duration_weight": 2
+          "duration_weight": 1.8
         },
         {
-          "kind": "text_card",
-          "text": "CES, January 2026\nNvidia: storage platform for agentic AI inference",
+          "kind": "wikimedia",
+          "query": "Consumer Electronics Show Las Vegas Convention Center",
+          "label": "CES, January 2026: Nvidia",
           "cue": "At CES in January",
-          "duration_weight": 1.8
+          "duration_weight": 1.6
         }
       ]
     },
@@ -123,16 +135,18 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "KV cache\nthe model's working memory of your conversation",
+          "kind": "pexels_video",
+          "query": "abstract glowing data memory",
+          "label": "KV cache: the model's working memory",
           "cue": "what is called a KV cache",
-          "duration_weight": 2
+          "duration_weight": 1.8
         },
         {
-          "kind": "pexels_video",
-          "query": "data center server racks",
+          "kind": "wikimedia",
+          "query": "Radeon Fury X",
+          "label": "HBM: fast, small, expensive",
           "cue": "HBM is fast, but it is small",
-          "duration_weight": 2
+          "duration_weight": 1.8
         }
       ]
     },
@@ -152,10 +166,18 @@
           "duration_weight": 2
         },
         {
+          "kind": "pexels_video",
+          "query": "server motherboard close up",
+          "label": "Cache pushed out to fast flash",
+          "cue": "When the cache no longer fits",
+          "duration_weight": 1.4
+        },
+        {
           "kind": "wikimedia",
           "query": "NAND flash memory chip",
           "cue": "Flash means NAND chips",
-          "duration_weight": 2
+          "duration_weight": 2,
+          "label": "NAND flash: same chips as your SSD"
         }
       ]
     },
@@ -175,8 +197,16 @@
           "duration_weight": 2.4
         },
         {
-          "kind": "text_card",
-          "text": "Enterprise SSD demand\n+80% growth projected for 2026",
+          "kind": "pexels_video",
+          "query": "cloud data center aisle",
+          "label": "Enterprise SSDs: bought by cloud firms",
+          "cue": "For enterprise SSDs",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "pexels_video",
+          "query": "data center server racks lights",
+          "label": "Enterprise SSD demand: +80% in 2026",
           "cue": "TrendForce also projects",
           "duration_weight": 1.6
         },
@@ -210,10 +240,18 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "NAND spot price dipped in June,\nthen rebounded with Vera Rubin ramp",
+          "kind": "pexels_video",
+          "query": "stock market graph screen",
+          "label": "Spot price: June dip, then rebound",
           "cue": "NAND spot prices even slipped",
-          "duration_weight": 2
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "pexels_video",
+          "query": "person reading news headlines phone",
+          "label": "Headlines vs contract prices",
+          "cue": "So be careful with headlines",
+          "duration_weight": 1.4
         }
       ]
     },
@@ -227,16 +265,18 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "Shared factories:\nenterprise first, consumer second",
+          "kind": "wikimedia",
+          "query": "Samsung semiconductor fabrication plant",
+          "label": "Shared factories: AI first",
           "cue": "Because the factories are shared",
-          "duration_weight": 2
+          "duration_weight": 1.8
         },
         {
-          "kind": "text_card",
-          "text": "Steam Deck out of stock\n\"memory and storage shortages\"",
+          "kind": "wikimedia",
+          "query": "Steam Deck",
+          "label": "Steam Deck: out of stock",
           "cue": "Valve said the Steam Deck",
-          "duration_weight": 1.6
+          "duration_weight": 1.8
         }
       ]
     },
@@ -250,10 +290,11 @@
           "duration_weight": 2
         },
         {
-          "kind": "text_card",
-          "text": "Hard drive shortage too\nGamersNexus",
+          "kind": "wikimedia",
+          "query": "hard disk drive internals",
+          "label": "Hard drives: now short too",
           "cue": "there is now a hard drive shortage",
-          "duration_weight": 2
+          "duration_weight": 1.6
         }
       ]
     },
@@ -273,9 +314,16 @@
           "duration_weight": 1.8
         },
         {
+          "kind": "pexels_video",
+          "query": "person using ai assistant phone",
+          "label": "Someone else pays for the flash",
+          "cue": "And the next time an AI assistant",
+          "duration_weight": 1.4
+        },
+        {
           "kind": "text_card",
           "text": "SECOND ORDER\nWhy AI Is Making SSDs Expensive",
-          "cue": "And the next time an AI assistant",
+          "cue": "Next time: the cable",
           "duration_weight": 1.5
         }
       ]
