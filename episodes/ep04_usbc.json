@@ -36,7 +36,7 @@
         },
         {
           "kind": "wikimedia",
-          "query": "USB-C cables",
+          "query": "File:IKEA SITTBRUNN USB C TO C CABLE.jpg",
           "label": "Same plug, different cable",
           "cue": "So why does the cable in your drawer",
           "duration_weight": 1.6
@@ -81,7 +81,7 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "USB-C connector",
+          "query": "File:USB-C connector on a laptop.jpg",
           "label": "USB-C connector",
           "duration_weight": 1.2
         },
@@ -145,7 +145,7 @@
         },
         {
           "kind": "wikimedia",
-          "query": "USB Implementers Forum logo",
+          "query": "File:Usb-3.1-logo.jpg",
           "label": "USB-IF: plain speed labels",
           "cue": "The organisation behind the standard",
           "duration_weight": 1.6
@@ -158,13 +158,13 @@
       "scenes": [
         {
           "kind": "wikimedia",
-          "query": "Thunderbolt 3 port laptop",
+          "query": "File:Thunderbolt 3 interface USB-C ports.jpg",
           "label": "Thunderbolt port",
           "duration_weight": 1.2
         },
         {
-          "kind": "wikimedia",
-          "query": "Thunderbolt cable",
+          "kind": "pexels_video",
+          "query": "usb c cable laptop dock",
           "label": "USB4 v2: 80 Gbps · 240 W",
           "cue": "A top USB4 version 2 cable",
           "duration_weight": 1.6
@@ -243,14 +243,14 @@
         },
         {
           "kind": "wikimedia",
-          "query": "Thunderbolt logo",
-          "label": "Thunderbolt logo",
+          "query": "File:Thunderbolt 3 Cable connected to OWC Thunderbolt 3 Dock.jpg",
+          "label": "Thunderbolt: look for the bolt",
           "cue": "Thunderbolt cables carry a lightning bolt",
           "duration_weight": 1.6
         },
         {
-          "kind": "wikimedia",
-          "query": "USB-C logo",
+          "kind": "pexels_video",
+          "query": "checking product label packaging",
           "label": "Look for speed + watts",
           "cue": "Then look for the certification marks",
           "duration_weight": 1.7
