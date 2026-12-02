@@ -233,6 +233,64 @@
       ]
     },
     {
+      "title": "The chip inside the cable",
+      "narration": "There is one more thing hiding inside the plug. Cables that carry more than sixty watts need a small chip, called an e-marker, that tells the charger what the cable can safely handle. Without it, a charger will usually hold back to a lower, safer power. That is why a cheap cable can charge your phone fine, then crawl on your laptop. The cable is not broken. It was never built for that job, and nothing on the plug tells you.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "electronic circuit board close up",
+          "label": "E-marker chip sets the limit",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "pexels_video",
+          "query": "laptop charger plugged in desk",
+          "label": "Over 60 W needs an e-marker",
+          "cue": "Cables that carry more than sixty watts",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "pexels_video",
+          "query": "phone charging cable battery",
+          "label": "Fine for a phone, slow for a laptop",
+          "cue": "That is why a cheap cable",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Test your own cable",
+      "narration": "You can test a cable you already own. Plug a fast drive into your laptop with that cable, then copy one large file and watch the speed. About forty megabytes a second means the cable, or the port, is stuck at old USB 2 speed. Around four hundred means the usual five gigabit speed. Roughly a thousand or more means ten gigabit or faster. On a Mac, hold Option, open the Apple menu, choose System Information, then USB, and it shows the link speed. Then tape a label on every cable you test.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "copying files progress bar laptop",
+          "label": "Copy one big file, watch the speed",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "≈ 40 MB/s  →  USB 2 speed\n≈ 400 MB/s  →  5 Gbps\n≈ 1,000 MB/s  →  10 Gbps or more",
+          "cue": "About forty megabytes",
+          "duration_weight": 1.0
+        },
+        {
+          "kind": "pexels_video",
+          "query": "macbook laptop screen system settings",
+          "label": "Mac: System Information → USB",
+          "cue": "On a Mac, hold Option",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "pexels_video",
+          "query": "hand writing label tape cable",
+          "label": "Tape a label on every cable",
+          "cue": "Then tape a label",
+          "duration_weight": 1.0
+        }
+      ]
+    },
+    {
       "title": "How to buy one",
       "narration": "So how do you buy a cable that works? First, decide the job. Then look for the certification marks. USB-IF certified cables carry logos that show the speed and the charging power. Thunderbolt cables carry a lightning bolt, and Thunderbolt 5 cables a lightning bolt with a five. If a cable has no marking at all, assume it is the slowest kind. It costs a few dollars more to be sure, and it saves a lot of confusion.",
       "scenes": [
