@@ -10,6 +10,7 @@ Pillow and ffmpeg are imported lazily so the pure helpers (chapters, description
 
 from __future__ import annotations
 
+import re
 import logging
 import subprocess
 from pathlib import Path
@@ -325,7 +326,7 @@ def _icon_thumbnails(text: str, background: Path | None, logo: Path | None, out_
         return img
 
     def save(img, tag):
-        p = out_dir / f"{stem}_thumb_{tag}.png"
+        p = out_dir / f"{stem} - thumbnail {tag}.png"
         stamp(img).convert("RGB").save(p)
         outputs.append(p)
 
@@ -493,7 +494,7 @@ def _photo_thumbnails(lines, hero, inset, stat, mark, out_dir, stem):
             mh = 84
             m = mark.resize((int(mark.width * mh / mark.height), mh), Image.LANCZOS)
             img.alpha_composite(m, (W - m.width - 30, H - mh - 26))
-        p = out_dir / f"{stem}_thumb_{tag}.png"
+        p = out_dir / f"{stem} - thumbnail {tag}.png"
         img.convert("RGB").save(p)
         outs.append(p)
 
@@ -547,6 +548,16 @@ def _photo_thumbnails(lines, hero, inset, stat, mark, out_dir, stem):
         _stat_chip(img, stat, int(W * 0.53), int(H * 0.54), size=62)
     finish(img, "C", corner_mark=cause is None)
     return outs
+
+
+_BAD_FILENAME = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+
+
+def safe_filename(title: str, limit: int = 120) -> str:
+    """The video title as a file name: keeps spaces and apostrophes, drops characters no OS allows."""
+    name = _BAD_FILENAME.sub("", title or "").strip()
+    name = re.sub(r"\s+", " ", name).rstrip(" .")[:limit].rstrip(" .")
+    return name or "video"
 
 
 def make_thumbnails(text: str, background: Path | None, logo: Path | None, out_dir: Path, stem: str,

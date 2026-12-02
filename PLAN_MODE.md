@@ -134,7 +134,7 @@ corner mark), `end_card` + `end_card_seconds` (logo shown after the narration), 
 and ducks under the voice). Paths resolve against the plan's folder, its parent, then the current directory.
 
 A render writes next to the video: `<out>.youtube.json` (title, description with chapters, sources and credits,
-tags, category), `<out>.description.txt`, three thumbnails `<out>_thumb_A/B/C.png`, and `<out>.credits.json`.
+tags, category), `<out>.description.txt`, three thumbnails `<out stem> - thumbnail A/B/C.png`, and `<out>.credits.json`.
 Tune the music level with `MUSIC_LEVEL` in `services/plan_mode/packaging.py`.
 
 ## Real-world visuals
@@ -156,3 +156,9 @@ Add a `shorts` list to an episode plan (`section`, `title`, optional `cta`) and 
 (`episodes/ep02_ram_short_<section>.json`); render each with `generate_from_plan.py` like any plan.
 A Short reuses its section's voice, music, photos, charts and news cards, drops the end card and
 thumbnails, and links back to the full video in its description.
+
+## File names
+
+With no `--out`, a render goes to `renders/<Video Title>/<Video Title>.mp4`, and the thumbnails,
+`.youtube.json`, `.description.txt` and `.credits.json` sit beside it with the same name, so one folder holds
+everything for one upload.

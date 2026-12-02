@@ -1,6 +1,6 @@
 """Plan-file mode CLI: render a documentary from production.json with NO LLM calls.
 
-    python generate_from_plan.py path/to/production.json [--out outputs/x.mp4] [--dry-run]
+    python generate_from_plan.py path/to/production.json [--out my.mp4] [--dry-run]
 
 See PLAN_MODE.md.
 """
@@ -24,7 +24,7 @@ from services.plan_mode.schema import format_summary, load_plan
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render a documentary from a production plan (no LLM).")
     parser.add_argument("plan", type=Path, help="path to production.json")
-    parser.add_argument("--out", type=Path, default=None, help="output mp4 (default: outputs/<plan-name>.mp4)")
+    parser.add_argument("--out", type=Path, default=None, help="output mp4 (default: renders/<Video Title>/<Video Title>.mp4)")
     parser.add_argument("--dry-run", action="store_true", help="validate and summarise only; no network")
     args = parser.parse_args(argv)
 
@@ -44,7 +44,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    out = args.out or Path("outputs") / f"{args.plan.stem}.mp4"
+    if args.out is None or args.out.is_dir():
+        # Name everything after the video title so the file is easy to find and upload.
+        from services.plan_mode.packaging import safe_filename
+
+        name = safe_filename(plan.title)
+        out = (args.out or Path("renders") / name) / f"{name}.mp4"
+    else:
+        out = args.out
 
     from services.plan_mode.runner import run_plan  # heavy imports only for a real run
 

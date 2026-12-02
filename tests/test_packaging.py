@@ -134,4 +134,14 @@ def test_photo_thumbnails(tmp_path):
     photo = tmp_path / "p.jpg"
     PIL.new("RGB", (1600, 900), (90, 120, 160)).save(photo)
     outs = pk.make_thumbnails("AI OUTBID\nYOU", photo, None, tmp_path, "ep", inset=photo, stat="$149 → $239")
-    assert [p.name for p in outs] == ["ep_thumb_A.png", "ep_thumb_B.png", "ep_thumb_C.png"]
+    assert [p.name for p in outs] == ["ep - thumbnail A.png", "ep - thumbnail B.png", "ep - thumbnail C.png"]
+
+
+def test_safe_filename_keeps_title_readable():
+    from services.plan_mode.packaging import safe_filename
+
+    assert safe_filename("Why Is RAM So Expensive?") == "Why Is RAM So Expensive"
+    assert safe_filename("Your RAM now costs double. Here's why") == "Your RAM now costs double. Here's why"
+    assert safe_filename('A/B: "C" <D>|E  ') == "AB C DE"
+    assert safe_filename("???") == "video"
+    assert len(safe_filename("x" * 300)) <= 120
