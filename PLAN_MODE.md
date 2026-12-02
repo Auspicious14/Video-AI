@@ -162,3 +162,9 @@ thumbnails, and links back to the full video in its description.
 With no `--out`, a render goes to `renders/<Video Title>/<Video Title>.mp4`, and the thumbnails,
 `.youtube.json`, `.description.txt` and `.credits.json` sit beside it with the same name, so one folder holds
 everything for one upload.
+
+## Pictures first
+
+- `label` on a scene shows a short name tag (top-left) while that scene is on screen, e.g. `"label": "Thunderbolt 3 plug"`. It skips the 3 s hook overlay.
+- `python generate_from_plan.py plan.json --dry-run` now prints picture coverage and warns about any stretch over 8 s with no photo, footage or article card. Text cards and charts do not count as pictures.
+- Check the candidate sheets on the `previews` branch before trusting an auto-pick (a search for "Thunderbolt logo" returned the Marvel film logo); pin the right file with a `File:` query.
