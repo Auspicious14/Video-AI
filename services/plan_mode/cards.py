@@ -132,3 +132,23 @@ def render_text_card(text: str, dest: Path, width: int, height: int) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.save(dest)
     return dest
+
+
+def render_chip(text: str, dest: Path, width: int, height: int) -> Path:
+    """Full-frame transparent PNG with a small name tag in the top-left corner (for overlaying on a picture)."""
+    text = clean(text)
+    S = min(width, height * 16 / 9) / 1920 if width >= height else width / 1080
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    font = _find_font(max(18, int(38 * S)))
+    pad_x, pad_y = int(26 * S), int(14 * S)
+    tw = d.textlength(text, font=font)
+    box_w = int(tw + pad_x * 2 + 22 * S)
+    box_h = int(font.size + pad_y * 2)
+    x0, y0 = int(48 * S), int(52 * S)
+    d.rounded_rectangle((x0, y0, x0 + box_w, y0 + box_h), radius=int(box_h * 0.3), fill=(12, 13, 20, 225))
+    d.rounded_rectangle((x0, y0, x0 + int(10 * S), y0 + box_h), radius=int(5 * S), fill=ACCENT + (255,))
+    d.text((x0 + int(10 * S) + pad_x, y0 + pad_y - int(2 * S)), text, font=font, fill=WHITE + (255,))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest)
+    return dest

@@ -76,6 +76,8 @@ class Scene(_Strict):
     url: str | None = Field(None, description="http(s) URL or local path for kind=url")
     text: str | None = Field(None, description="Text shown for kind=text_card (also the fallback card text)")
     caption: str | None = Field(None, description="Free-form note. Not rendered; kept in the credits sidecar")
+    label: str | None = Field(None, max_length=40, description="Short name shown as a chip in the top-left corner "
+                              "while this scene is on screen, e.g. 'Thunderbolt 5 cable'")
     duration_weight: float = Field(1.0, gt=0, le=100, description="Relative share of the section's narration time")
     cue: str | None = Field(
         None,
@@ -86,7 +88,7 @@ class Scene(_Strict):
     chart: ChartSpec | None = Field(None, description="Data for kind=chart")
     news: NewsSpec | None = Field(None, description="Article for kind=news")
 
-    @field_validator("query", "url", "text", "caption", "cue")
+    @field_validator("query", "url", "text", "caption", "cue", "label")
     @classmethod
     def _blank_to_none(cls, v: str | None) -> str | None:
         if v is None:

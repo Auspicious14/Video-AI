@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from config import OUTPUT_DIR
-from services.plan_mode import news, packaging
+from services.plan_mode import cards, news, packaging
 from services.plan_mode.schema import (
     ProductionPlan, Scene, Section, VisualKind, _find_phrase, _norm_words, split_durations,
 )
@@ -539,6 +539,22 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
             subtitle_lines += build_subtitle_lines(section.narration, cursor, secs)
             cursor += secs
 
+    # Caption chips: a name tag over each labelled scene (start offset skips the 3 s hook overlay)
+    chips: list[tuple[Path, float, float]] = []
+    t0 = 0.0
+    flat = [sc for sec in plan.sections for sc in sec.scenes]
+    for i, (sc, d) in enumerate(zip(flat, [x for secs in scene_secs for x in secs])):
+        if sc.label:
+            start = max(t0 + 0.25, 3.2 if plan.hook else 0.0)
+            end = t0 + d - 0.15
+            if end - start >= 1.0:
+                try:
+                    png = cards.render_chip(sc.label, work_dir / f"chip_{i:03d}.png", width, height)
+                    chips.append((png, start, end))
+                except Exception as exc:  # noqa: BLE001
+                    warnings.append(f"scene {i} label skipped: {exc}")
+        t0 += d
+
     # 4. Render
     video = await render_video(
         audio_path=audio_path,
@@ -551,6 +567,7 @@ async def run_plan(plan: ProductionPlan, out_path: Path, plan_dir: Path | None =
         bgm_path=None,  # the music bed is already mixed (and ducked) into audio_path
         aspect_ratio=plan.aspect_ratio,
         motions=[pick_motion(r, i) for i, r in enumerate(resolved)],
+        extra_overlays=chips,
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(video), str(out_path))

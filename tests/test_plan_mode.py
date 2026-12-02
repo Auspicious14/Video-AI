@@ -471,3 +471,35 @@ def test_text_card_strips_emoji_and_keeps_line_breaks(tmp_path):
     for w, h in ((1920, 1080), (1080, 1920)):
         out = render_text_card("TLC = 3 bits per cell\nQLC = 4 bits per cell", tmp_path / f"c{w}.png", w, h)
         assert Image.open(out).size == (w, h)
+
+
+def test_coverage_lint_flags_long_stretches_without_a_picture():
+    from services.plan_mode.lint import coverage
+
+    words = " ".join(["word"] * 60)  # ~24 s of narration
+    plan = ProductionPlan.model_validate({
+        "title": "t",
+        "sections": [{"title": "s", "narration": words, "scenes": [
+            {"kind": "text_card", "text": "a"},
+            {"kind": "pexels_image", "query": "x", "duration_weight": 0.2},
+        ]}],
+    })
+    c = coverage(plan)
+    assert c.cards == 1
+    assert len(c.gaps) == 1 and c.gaps[0].seconds > 8
+    assert 0 < c.ratio < 0.5
+
+
+def test_scene_label_and_chip_render(tmp_path):
+    from services.plan_mode.cards import render_chip
+
+    from services.plan_mode.schema import Scene
+
+    sc = Scene.model_validate({"kind": "pexels_image", "query": "x", "label": " Thunderbolt 5 cable "})
+    assert sc.label == "Thunderbolt 5 cable"
+    out = render_chip(sc.label, tmp_path / "chip.png", 1920, 1080)
+    from PIL import Image
+
+    im = Image.open(out)
+    assert im.size == (1920, 1080) and im.getchannel("A").getbbox() is not None
+    assert Image.open(render_chip("x", tmp_path / "p.png", 1080, 1920)).size == (1080, 1920)

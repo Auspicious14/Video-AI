@@ -18,6 +18,7 @@ from pydantic import ValidationError
 
 # Only the dependency-light schema module is imported at top level, so --dry-run
 # works with no ffmpeg / TTS / network / API keys.
+from services.plan_mode.lint import format_coverage
 from services.plan_mode.schema import format_summary, load_plan
 
 
@@ -35,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     print(format_summary(plan))
+    print(format_coverage(plan))
     if args.dry_run:
         print("\nDry run OK - plan is valid.")
         return 0

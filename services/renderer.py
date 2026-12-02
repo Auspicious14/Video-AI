@@ -330,13 +330,15 @@ def create_subtitle_overlay(
     fps: int = FPS,
     width: int = W,
     height: int = H,
+    extra_overlays: Optional[List[Tuple[Path, float, float]]] = None,  # [(png, start_t, end_t)] e.g. caption chips
 ) -> Path:
     """
     Burns subtitle cards into a video using PIL + FFmpeg overlay filter.
     Each line appears at start_t and disappears at end_t.
     Falls back gracefully if FFmpeg drawtext is unavailable.
     """
-    if not lines:
+    extra_overlays = extra_overlays or []
+    if not lines and not extra_overlays:
         return video_path
 
     # Build a Python-drawn subtitle overlay image per segment using
@@ -366,6 +368,15 @@ def create_subtitle_overlay(
         # input index = idx + 1 (0 is the video)
         filter_parts.append(
             f"[{prev}][{idx + 1}:v]overlay="
+            f"enable='between(t,{t_start:.3f},{t_end:.3f})'[{out_label}]"
+        )
+        prev = out_label
+
+    for j, (png, t_start, t_end) in enumerate(extra_overlays):
+        inputs += ["-i", str(png)]
+        out_label = f"ov{j}"
+        filter_parts.append(
+            f"[{prev}][{len(lines) + j + 1}:v]overlay="
             f"enable='between(t,{t_start:.3f},{t_end:.3f})'[{out_label}]"
         )
         prev = out_label
@@ -497,6 +508,7 @@ def build_final_video(
     bgm_path: Optional[Path] = None,
     width: int = W,
     height: int = H,
+    extra_overlays: Optional[List[Tuple[Path, float, float]]] = None,
 ) -> Path:
     """
     Full deterministic composition:
@@ -563,10 +575,11 @@ def build_final_video(
 
     # 3. Subtitles (optional)
     subtitled = overlaid
-    if subtitle_lines:
+    if subtitle_lines or extra_overlays:
         sub_out = tmp / "subtitled.mp4"
         subtitled = create_subtitle_overlay(
-            subtitle_lines, overlaid, sub_out, fps=fps, width=width, height=height
+            subtitle_lines or [], overlaid, sub_out, fps=fps, width=width, height=height,
+            extra_overlays=extra_overlays,
         )
 
     # 4. Audio mux
@@ -617,6 +630,7 @@ async def render_video(
     bgm_path: Optional[Path] = None,
     aspect_ratio: str = "9:16",
     motions: Optional[List[Optional[str]]] = None,
+    extra_overlays: Optional[List[Tuple[Path, float, float]]] = None,
 ) -> Path:
     """
     Main render entry-point for the hybrid pipeline.
@@ -669,6 +683,7 @@ async def render_video(
             bgm_path=bgm_path,
             width=width,
             height=height,
+            extra_overlays=extra_overlays,
         )
 
     return output_path

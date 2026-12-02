@@ -28,19 +28,27 @@
         {
           "kind": "pexels_video",
           "query": "usb c cable laptop charging",
-          "duration_weight": 2
+          "duration_weight": 1.6
         },
         {
-          "kind": "text_card",
-          "text": "EU rule: one port\nPhones & tablets by end 2024 · Laptops from spring 2026",
+          "kind": "wikimedia",
+          "query": "Flag of Europe",
+          "label": "EU rule: one charger",
           "cue": "One port, for everything",
-          "duration_weight": 2
+          "duration_weight": 1.2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "USB-C cables",
+          "label": "Same plug, different cable",
+          "cue": "So why does the cable in your drawer",
+          "duration_weight": 1.6
         },
         {
           "kind": "pexels_video",
           "query": "tangled cables drawer",
           "cue": "The answer is simple",
-          "duration_weight": 1.6
+          "duration_weight": 1
         }
       ]
     }
