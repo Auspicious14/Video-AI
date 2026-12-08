@@ -1,0 +1,42 @@
+{
+  "scene_002": {
+    "query": "Flag of Europe",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Karlsruhe Palace Flag of Europe 2025-05-09 01.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Entbert",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKarlsruhe_Palace_Flag_of_Europe_2025-05-09_01.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:Karlsruhe Palace Flag of Europe 2025-05-09 02.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Entbert",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKarlsruhe_Palace_Flag_of_Europe_2025-05-09_02.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:Karlsruhe Palace Flag of Europe 2025-05-09 03.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Entbert",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKarlsruhe_Palace_Flag_of_Europe_2025-05-09_03.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:European flag in Karlskrona 2011.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "MPD01605",
+        "page": "https://commons.wikimedia.org/wiki/File%3AEuropean_flag_in_Karlskrona_2011.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Zeebrugge Belgium Signpost-with-EU-Flag-and-Belgium-Flag-01.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "CEphoto, Uwe Aranas",
+        "page": "https://commons.wikimedia.org/wiki/File%3AZeebrugge_Belgium_Signpost-with-EU-Flag-and-Belgium-Flag-01.jpg"
+      }
+    ]
+  }
+}

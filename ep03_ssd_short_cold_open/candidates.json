@@ -1,0 +1,42 @@
+{
+  "scene_004": {
+    "query": "Samsung 980 PRO M.2 SSD",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-top PNr\u00b00915.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "D-Kuru",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-bottom PNr\u00b00916.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "D-Kuru",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:Asus Strix RTX 4090 operational.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Asus Strix RTX 4090 operational with aftermarket 12VHPWR cable.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational_with_aftermarket_12VHPWR_cable.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Asus Strix RTX 4090 operational corner view.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational_corner_view.jpg"
+      }
+    ]
+  }
+}

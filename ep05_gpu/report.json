@@ -1,0 +1,136 @@
+[
+  {
+    "scene": 3,
+    "section": "Cold open",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_003_wikimedia.png",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/%E9%BB%91%E7%A5%9E%E8%AF%9D%EF%BC%9A%E6%82%9F%E7%A9%BA%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%EF%BC%81%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%E6%98%BE%E5%8D%A1%E6%89%8D%E8%83%BD%E7%8E%A9%EF%BC%9F%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_%282160p_60fps_VP9-160kbit_Opus%29-00.00.18.325.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:\u9ed1\u795e\u8bdd\uff1a\u609f\u7a7a\u6027\u80fd\u6d4b\u8bd5\uff01\u9700\u8981\u4ec0\u4e48\u663e\u5361\u624d\u80fd\u73a9\uff1f(\u6781\u5ba2\u6e7eGeekerwan) (2160p 60fps VP9-160kbit Opus)-00.00.18.325.png",
+      "author": "\u6781\u5ba2\u6e7eGeekerwan",
+      "licensing": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3A%E9%BB%91%E7%A5%9E%E8%AF%9D%EF%BC%9A%E6%82%9F%E7%A9%BA%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%EF%BC%81%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%E6%98%BE%E5%8D%A1%E6%89%8D%E8%83%BD%E7%8E%A9%EF%BC%9F%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_%282160p_60fps_VP9-160kbit_Opus%29-00.00.18.325.png"
+    },
+    "warning": null
+  },
+  {
+    "scene": 8,
+    "section": "Where the memory went",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_008_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/",
+      "title": "There is no end in sight for the GPU supply problem",
+      "author": "Engadget",
+      "image": "https://www.engadget.com/img/gallery/there-is-no-end-in-sight-for-the-gpu-supply-problem/l-intro-1793906814.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 10,
+    "section": "Where the memory went",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_010_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+      "author": "C. Spille/pcgameshardware.de",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 15,
+    "section": "The price ripple",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_015_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.tomshardware.com/pc-components/gpus/amd-to-raise-graphics-card-prices-by-at-least-10-percent-in-2026-price-surge-attributed-to-ongoing-ai-related-dram-supply-crisis",
+      "title": "AMD to allegedly raise graphics card prices by at least 10% in 2026",
+      "author": "Tom's Hardware",
+      "image": "https://cdn.mos.cms.futurecdn.net/r9o2sqhzhLiRD8tSeNWZrb-2560-80.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 16,
+    "section": "The price ripple",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_016_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://pcgamer.com/hardware/graphics-cards/the-memory-crisis-keeps-getting-worse-nvidia-graphics-card-prices-now-rumoured-to-increase-by-as-much-as-30-percent",
+      "title": "The memory crisis keeps getting worse: Nvidia graphics card prices now rumoured to increase by as much as 30%",
+      "author": "PC Gamer",
+      "image": "https://cdn.mos.cms.futurecdn.net/dMHeoyF85ptrkZLthKfisE-2560-80.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 22,
+    "section": "Beyond graphics cards",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_022_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/PlayStation_5_Pro_no_disc_drive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:PlayStation 5 Pro no disc drive.jpg",
+      "author": "BeatEmUps",
+      "licensing": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3APlayStation_5_Pro_no_disc_drive.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 23,
+    "section": "Beyond graphics cards",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_023_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+      "author": "Zughy",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 26,
+    "section": "Not a straight line",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_026_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Akihabara%2C_electronics_district.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Akihabara, electronics district.jpg",
+      "author": "Richie",
+      "licensing": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAkihabara%2C_electronics_district.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "outputs/media/wikimedia_5bade437167efe9f.png",
+    "inset": "outputs/media/wikimedia_6c723cba6d484d14.jpg"
+  }
+]

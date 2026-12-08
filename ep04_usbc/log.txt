@@ -1,0 +1,1 @@
+[Downloader] 429 from upload.wikimedia.org, waiting 11s

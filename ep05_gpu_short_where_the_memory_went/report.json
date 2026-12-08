@@ -1,0 +1,42 @@
+[
+  {
+    "scene": 1,
+    "section": "Where the memory went",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_001_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/",
+      "title": "There is no end in sight for the GPU supply problem",
+      "author": "Engadget",
+      "image": "https://www.engadget.com/img/gallery/there-is-no-end-in-sight-for-the-gpu-supply-problem/l-intro-1793906814.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 3,
+    "section": "Where the memory went",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_003_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+      "author": "C. Spille/pcgameshardware.de",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]

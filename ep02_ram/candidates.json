@@ -1,0 +1,174 @@
+{
+  "scene_007": {
+    "query": "DRAM memory module",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:HYR186420G-653 opened.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mister rf",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHYR186420G-653_opened.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:HYR186420G-653.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mister rf",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHYR186420G-653.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:MR18R0828BN1-CG6 opened.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mister rf",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMR18R0828BN1-CG6_opened.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:RAMBUS-Memory.jpg",
+        "licence": "Public domain",
+        "author": "User Kotepho on en.wikipedia",
+        "page": "https://commons.wikimedia.org/wiki/File%3ARAMBUS-Memory.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:R14418C-745A.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mister rf",
+        "page": "https://commons.wikimedia.org/wiki/File%3AR14418C-745A.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Infineon R14418C-745A.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mister rf",
+        "page": "https://commons.wikimedia.org/wiki/File%3AInfineon_R14418C-745A.jpg"
+      }
+    ]
+  },
+  "scene_008": {
+    "query": "cleanroom semiconductor",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:How ST designs and manufactures semiconductor devices - screenshot 1.png",
+        "licence": "CC BY 3.0",
+        "author": "STMicroelectronics (original work)\nUna tantum (screenshot)",
+        "page": "https://commons.wikimedia.org/wiki/File%3AHow_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Precision Wafer Processing in a Cleanroom.png",
+        "licence": "CC BY 4.0",
+        "author": "ResearchFrontier",
+        "page": "https://commons.wikimedia.org/wiki/File%3APrecision_Wafer_Processing_in_a_Cleanroom.png"
+      },
+      {
+        "n": 3,
+        "title": "File:Semiconductor clean room.jpg",
+        "licence": "Public domain",
+        "author": "Aileen Devlin/Jefferson Lab from Newport News, USA",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASemiconductor_clean_room.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Ion bombardment units.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Tourbillon",
+        "page": "https://commons.wikimedia.org/wiki/File%3AIon_bombardment_units.JPG"
+      },
+      {
+        "n": 5,
+        "title": "File:Clean room.jpg",
+        "licence": "Public domain",
+        "author": "Uploaded by Duk 08:45, 16 Feb 2005 (UTC)",
+        "page": "https://commons.wikimedia.org/wiki/File%3AClean_room.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Leak Detection Machine.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Intel Free Press",
+        "page": "https://commons.wikimedia.org/wiki/File%3ALeak_Detection_Machine.jpg"
+      }
+    ]
+  },
+  "scene_010": {
+    "query": "Radeon Fury X",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "C. Spille/pcgameshardware.de",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+      }
+    ]
+  },
+  "scene_020": {
+    "query": "Steam Deck handheld",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Steam Deck (front).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphere",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.png"
+      },
+      {
+        "n": 2,
+        "title": "File:AMD@7nmTSMC@DAPU VanGogh@Zen2 RDNA2@Valve Steamdeck LCD@100-000000405 2242SSY 9KP1485V20241 DSCx03@makro.jpg",
+        "licence": "CC0",
+        "author": "FritzchensFritz",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAMD%407nmTSMC%40DAPU_VanGogh%40Zen2_RDNA2%40Valve_Steamdeck_LCD%40100-000000405_2242SSY_9KP1485V20241_DSCx03%40makro.jpg"
+      }
+    ]
+  },
+  "thumb_inset": {
+    "query": "supercomputer",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Dutch national supercomputer \"Huygens\" - 8183833489.png",
+        "licence": "CC BY-SA 2.0",
+        "author": "Dennis van Zuijlekom",
+        "page": "https://commons.wikimedia.org/wiki/File%3ADutch_national_supercomputer_%22Huygens%22_-_8183833489.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Dutch national supercomputer \"Huygens\".png",
+        "licence": "CC BY-SA 2.0",
+        "author": "Dennis van Zuijlekom",
+        "page": "https://commons.wikimedia.org/wiki/File%3ADutch_national_supercomputer_%22Huygens%22.png"
+      },
+      {
+        "n": 3,
+        "title": "File:Oak Ridge - Kraken (Cray XT5).JPG",
+        "licence": "Public domain",
+        "author": "Daderot",
+        "page": "https://commons.wikimedia.org/wiki/File%3AOak_Ridge_-_Kraken_%28Cray_XT5%29.JPG"
+      },
+      {
+        "n": 4,
+        "title": "File:Kraken Supercomputer (3592578852).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Oak Ridge National Laboratory",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKraken_Supercomputer_%283592578852%29.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Taiwania 3 Supercomputer.jpg",
+        "licence": "OGDL-Taiwan-1.0",
+        "author": "Focus Taiwan newsletter",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATaiwania_3_Supercomputer.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:GM Revs up Diesel Combustion Modeling on Titan Supercomputer - 40244826141.png",
+        "licence": "CC BY 2.0",
+        "author": "OLCF",
+        "page": "https://commons.wikimedia.org/wiki/File%3AGM_Revs_up_Diesel_Combustion_Modeling_on_Titan_Supercomputer_-_40244826141.png"
+      }
+    ]
+  }
+}

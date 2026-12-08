@@ -1,0 +1,121 @@
+[
+  {
+    "scene": 3,
+    "section": "Cold open",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_003_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html",
+      "title": "Samsung warns of memory shortages driving industry-wide price surge in 2026",
+      "author": "Network World",
+      "image": "https://www.networkworld.com/wp-content/uploads/2026/01/4113772-0-59045100-1768410571-RAM-memory-stick-module-exposed-and-sitting-on-a-circuit-board-1.jpg?quality=50&strip=all&w=1024"
+    },
+    "warning": null
+  },
+  {
+    "scene": 7,
+    "section": "What RAM does",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_007_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/HYR186420G-653_opened.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:HYR186420G-653 opened.jpg",
+      "author": "Mister rf",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AHYR186420G-653_opened.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 8,
+    "section": "Three companies",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_008_wikimedia.png",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:How ST designs and manufactures semiconductor devices - screenshot 1.png",
+      "author": "STMicroelectronics (original work)\nUna tantum (screenshot)",
+      "licensing": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AHow_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png"
+    },
+    "warning": null
+  },
+  {
+    "scene": 9,
+    "section": "Three companies",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_009_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/12-inch_silicon_wafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:12-inch silicon wafer.jpg",
+      "author": "Peellden",
+      "licensing": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3A12-inch_silicon_wafer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 10,
+    "section": "The HBM trade-off",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_010_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+      "author": "C. Spille/pcgameshardware.de",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 13,
+    "section": "Sold out",
+    "kind": "news",
+    "source": "news",
+    "file": "scene_013_news.png",
+    "credit": {
+      "provider": "news",
+      "url": "https://www.bloomberg.com/graphics/2026-ai-boom-memory-chip-shortage/",
+      "title": "Why the AI Boom Will Make Phones, Cars and Electronics More Expensive",
+      "author": "Bloomberg",
+      "image": ""
+    },
+    "warning": null
+  },
+  {
+    "scene": 20,
+    "section": "The ripple effect",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_020_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/AMD%407nmTSMC%40DAPU_VanGogh%40Zen2_RDNA2%40Valve_Steamdeck_LCD%40100-000000405_2242SSY_9KP1485V20241_DSCx03%40makro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:AMD@7nmTSMC@DAPU VanGogh@Zen2 RDNA2@Valve Steamdeck LCD@100-000000405 2242SSY 9KP1485V20241 DSCx03@makro.jpg",
+      "author": "FritzchensFritz",
+      "licensing": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAMD%407nmTSMC%40DAPU_VanGogh%40Zen2_RDNA2%40Valve_Steamdeck_LCD%40100-000000405_2242SSY_9KP1485V20241_DSCx03%40makro.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "outputs/media/wikimedia_b1f816b55e65d112.jpg",
+    "inset": "outputs/media/wikimedia_d9adecd66f028da1.png"
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "scene_004": {
+    "query": "Samsung 980 PRO M.2 SSD",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-top PNr\u00b00915.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "D-Kuru",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-bottom PNr\u00b00916.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "D-Kuru",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-bottom_PNr%C2%B00916.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:Asus Strix RTX 4090 operational.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Asus Strix RTX 4090 operational with aftermarket 12VHPWR cable.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational_with_aftermarket_12VHPWR_cable.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Asus Strix RTX 4090 operational corner view.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Benlisquare",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAsus_Strix_RTX_4090_operational_corner_view.jpg"
+      }
+    ]
+  },
+  "scene_005": {
+    "query": "solid-state drive internals",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Samsung 870 QVO 8TB SATA 2,5 Zoll Internes Solid State Drive (SSD) (MZ-77Q8T0BW) 20211008 SSD023 corr.png",
+        "licence": "CC BY 4.0",
+        "author": "PantheraLeo1359531",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_870_QVO_8TB_SATA_2%2C5_Zoll_Internes_Solid_State_Drive_%28SSD%29_%28MZ-77Q8T0BW%29_20211008_SSD023_corr.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Samsung 870 QVO 8TB SATA 2,5 Zoll Internes Solid State Drive (SSD) (MZ-77Q8T0BW) 20211008 R\u00fcckseite SSD022corr.png",
+        "licence": "CC BY 4.0",
+        "author": "PantheraLeo1359531",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_870_QVO_8TB_SATA_2%2C5_Zoll_Internes_Solid_State_Drive_%28SSD%29_%28MZ-77Q8T0BW%29_20211008_R%C3%BCckseite_SSD022corr.png"
+      },
+      {
+        "n": 3,
+        "title": "File:S.S.D.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "SamITech Computers",
+        "page": "https://commons.wikimedia.org/wiki/File%3AS.S.D.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Samsung SSD 860 Pro internal top.jpg",
+        "licence": "CC BY 3.0 de",
+        "author": "Michael Bemmerl",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_SSD_860_Pro_internal_top.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Samsung SSD 860 Pro internal bottom.jpg",
+        "licence": "CC BY 3.0 de",
+        "author": "Michael Bemmerl",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASamsung_SSD_860_Pro_internal_bottom.jpg"
+      }
+    ]
+  },
+  "scene_014": {
+    "query": "Radeon Fury X",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "C. Spille/pcgameshardware.de",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+      }
+    ]
+  },
+  "scene_030": {
+    "query": "Steam Deck",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Steam Deck (front).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphere",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Zughy",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:KDE Plasma 5.23 on Steam Deck Desktop screenshot.png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Software:\nKDE developers\nWallpaper:\nruvkr\nScreenshot:\n\nLiam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKDE_Plasma_5.23_on_Steam_Deck_Desktop_screenshot.png"
+      },
+      {
+        "n": 4,
+        "title": "File:JOSM on the Steam Deck.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "https://wiki.openstreetmap.org/wiki/User:Riiga",
+        "page": "https://commons.wikimedia.org/wiki/File%3AJOSM_on_the_Steam_Deck.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:4K Linux desktop on Steam Deck.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Daisuke Murase",
+        "page": "https://commons.wikimedia.org/wiki/File%3A4K_Linux_desktop_on_Steam_Deck.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Steam Deck (front).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.jpg"
+      }
+    ]
+  },
+  "thumb_hero": {
+    "query": "M.2 NVMe solid-state drive",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Western Digital SN850X NVME solid state drive 8TB front side.jpg",
+        "licence": "CC BY 4.0",
+        "author": "4300streetcar",
+        "page": "https://commons.wikimedia.org/wiki/File%3AWestern_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:Western Digital SN850X NVME solid state drive 8TB back side.jpg",
+        "licence": "CC BY 4.0",
+        "author": "4300streetcar",
+        "page": "https://commons.wikimedia.org/wiki/File%3AWestern_Digital_SN850X_NVME_solid_state_drive_8TB_back_side.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:Odroid M1 with Samsung 970 EVO Plus NVME drive.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Hardkernel company for Odroid Wiki",
+        "page": "https://commons.wikimedia.org/wiki/File%3AOdroid_M1_with_Samsung_970_EVO_Plus_NVME_drive.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:NVMe SSd.jpg",
+        "licence": "CC0",
+        "author": "User5515",
+        "page": "https://commons.wikimedia.org/wiki/File%3ANVMe_SSd.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:A 2230 NVME SSD.jpg",
+        "licence": "CC0",
+        "author": "User5515",
+        "page": "https://commons.wikimedia.org/wiki/File%3AA_2230_NVME_SSD.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:M2 SATA M2 NVMe compare.png",
+        "licence": "CC BY-SA 4.0",
+        "author": "\u30ac\u30e9\u30d1\u30ea",
+        "page": "https://commons.wikimedia.org/wiki/File%3AM2_SATA_M2_NVMe_compare.png"
+      }
+    ]
+  },
+  "thumb_inset": {
+    "query": "server room racks",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:NOIRLab HQ Server Racks (6V6A0395-CC).jpg",
+        "licence": "CC BY 4.0",
+        "author": "NOIRLab/NSF/AURA/T. Slovinsk\u00fd",
+        "page": "https://commons.wikimedia.org/wiki/File%3ANOIRLab_HQ_Server_Racks_%286V6A0395-CC%29.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:NOIRLab HQ Server Racks (6V6A0402-CC).jpg",
+        "licence": "CC BY 4.0",
+        "author": "NOIRLab/NSF/AURA/T. Slovinsk\u00fd",
+        "page": "https://commons.wikimedia.org/wiki/File%3ANOIRLab_HQ_Server_Racks_%286V6A0402-CC%29.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:NOIRLab HQ Server Racks (6V6A0404-CC).jpg",
+        "licence": "CC BY 4.0",
+        "author": "NOIRLab/NSF/AURA/T. Slovinsk\u00fd",
+        "page": "https://commons.wikimedia.org/wiki/File%3ANOIRLab_HQ_Server_Racks_%286V6A0404-CC%29.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:NOIRLab HQ Server Racks (6V6A0375-CC).jpg",
+        "licence": "CC BY 4.0",
+        "author": "NOIRLab/NSF/AURA/T. Slovinsk\u00fd",
+        "page": "https://commons.wikimedia.org/wiki/File%3ANOIRLab_HQ_Server_Racks_%286V6A0375-CC%29.jpg"
+      }
+    ]
+  }
+}

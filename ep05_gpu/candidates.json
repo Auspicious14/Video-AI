@@ -1,0 +1,155 @@
+{
+  "scene_010": {
+    "query": "Radeon Fury X",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "C. Spille/pcgameshardware.de",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg"
+      }
+    ]
+  },
+  "scene_023": {
+    "query": "Steam Deck",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Steam Deck (front).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphere",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Zughy",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:KDE Plasma 5.23 on Steam Deck Desktop screenshot.png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Software:\nKDE developers\nWallpaper:\nruvkr\nScreenshot:\n\nLiam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKDE_Plasma_5.23_on_Steam_Deck_Desktop_screenshot.png"
+      },
+      {
+        "n": 4,
+        "title": "File:JOSM on the Steam Deck.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "https://wiki.openstreetmap.org/wiki/User:Riiga",
+        "page": "https://commons.wikimedia.org/wiki/File%3AJOSM_on_the_Steam_Deck.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:4K Linux desktop on Steam Deck.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Daisuke Murase",
+        "page": "https://commons.wikimedia.org/wiki/File%3A4K_Linux_desktop_on_Steam_Deck.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Steam Deck (front).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.jpg"
+      }
+    ]
+  },
+  "scene_026": {
+    "query": "Akihabara Tokyo electronics shops",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Tokyo Akihabara electronic parts shop.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Butch",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATokyo_Akihabara_electronic_parts_shop.jpg"
+      },
+      {
+        "n": 2,
+        "title": "File:Akihabara MAD.jpg",
+        "licence": "CC BY 3.0",
+        "author": "\u591a\u6469\u306b\u6687\u4eba",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAkihabara_MAD.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:Tokyo Akihabara electronic parts boot.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Butch",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATokyo_Akihabara_electronic_parts_boot.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Akihabara, electronics district.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Richie",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAkihabara%2C_electronics_district.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Tokyo Akihabara gadgets.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Butch",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATokyo_Akihabara_gadgets.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Tokio akihabara shop.jpg",
+        "licence": "CC BY-SA 2.0 de",
+        "author": "Benutzer:Ldelouw",
+        "page": "https://commons.wikimedia.org/wiki/File%3ATokio_akihabara_shop.jpg"
+      }
+    ]
+  },
+  "thumb_hero": {
+    "query": "graphics card",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:\u9ed1\u795e\u8bdd\uff1a\u609f\u7a7a\u6027\u80fd\u6d4b\u8bd5\uff01\u9700\u8981\u4ec0\u4e48\u663e\u5361\u624d\u80fd\u73a9\uff1f(\u6781\u5ba2\u6e7eGeekerwan) (2160p 60fps VP9-160kbit Opus)-00.00.18.325.png",
+        "licence": "CC BY 3.0",
+        "author": "\u6781\u5ba2\u6e7eGeekerwan",
+        "page": "https://commons.wikimedia.org/wiki/File%3A%E9%BB%91%E7%A5%9E%E8%AF%9D%EF%BC%9A%E6%82%9F%E7%A9%BA%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%EF%BC%81%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%E6%98%BE%E5%8D%A1%E6%89%8D%E8%83%BD%E7%8E%A9%EF%BC%9F%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_%282160p_60fps_VP9-160kbit_Opus%29-00.00.18.325.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Sapphire-Radeon-HD-5570-Video-Card.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASapphire-Radeon-HD-5570-Video-Card.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:H\u00e5kan Lans computer color graphics card Datacolor.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Agnes Andersson",
+        "page": "https://commons.wikimedia.org/wiki/File%3AH%C3%A5kan_Lans_computer_color_graphics_card_Datacolor.jpg"
+      },
+      {
+        "n": 4,
+        "title": "File:Appian Graphics Jeronimo J2N-3480.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Raimond Spekking",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAppian_Graphics_Jeronimo_J2N-3480.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:Appian Graphics Jeronimo J2N-3043.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Raimond Spekking",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAppian_Graphics_Jeronimo_J2N-3043.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Appian Graphics Jeronimo J2N-3041.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Raimond Spekking",
+        "page": "https://commons.wikimedia.org/wiki/File%3AAppian_Graphics_Jeronimo_J2N-3041.jpg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "scene": 2,
+    "section": "Cold open",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_002_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Karlsruhe_Palace_Flag_of_Europe_2025-05-09_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Karlsruhe Palace Flag of Europe 2025-05-09 01.jpg",
+      "author": "Entbert",
+      "licensing": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AKarlsruhe_Palace_Flag_of_Europe_2025-05-09_01.jpg"
+    },
+    "warning": null
+  },
+  {
+    "scene": 3,
+    "section": "Cold open",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_003_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/IKEA_SITTBRUNN_USB_C_TO_C_CABLE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:IKEA SITTBRUNN USB C TO C CABLE.jpg",
+      "author": "Dinkun Chen",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AIKEA_SITTBRUNN_USB_C_TO_C_CABLE.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]

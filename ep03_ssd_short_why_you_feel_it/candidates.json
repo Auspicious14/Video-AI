@@ -1,0 +1,49 @@
+{
+  "scene_003": {
+    "query": "Steam Deck",
+    "candidates": [
+      {
+        "n": 1,
+        "title": "File:Steam Deck (front).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphere",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.png"
+      },
+      {
+        "n": 2,
+        "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Zughy",
+        "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+      },
+      {
+        "n": 3,
+        "title": "File:KDE Plasma 5.23 on Steam Deck Desktop screenshot.png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Software:\nKDE developers\nWallpaper:\nruvkr\nScreenshot:\n\nLiam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3AKDE_Plasma_5.23_on_Steam_Deck_Desktop_screenshot.png"
+      },
+      {
+        "n": 4,
+        "title": "File:JOSM on the Steam Deck.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "https://wiki.openstreetmap.org/wiki/User:Riiga",
+        "page": "https://commons.wikimedia.org/wiki/File%3AJOSM_on_the_Steam_Deck.jpg"
+      },
+      {
+        "n": 5,
+        "title": "File:4K Linux desktop on Steam Deck.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Daisuke Murase",
+        "page": "https://commons.wikimedia.org/wiki/File%3A4K_Linux_desktop_on_Steam_Deck.jpg"
+      },
+      {
+        "n": 6,
+        "title": "File:Steam Deck (front).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Liam Dawe/GamingOnLinux",
+        "page": "https://commons.wikimedia.org/wiki/File%3ASteam_Deck_%28front%29.jpg"
+      }
+    ]
+  }
+}

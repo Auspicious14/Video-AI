@@ -1,0 +1,27 @@
+[
+  {
+    "scene": 3,
+    "section": "Why you feel it",
+    "kind": "wikimedia",
+    "source": "wikimedia",
+    "file": "scene_003_wikimedia.jpg",
+    "credit": {
+      "provider": "wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Minetest on Steam Deck device - FOSDEM 2024.jpg",
+      "author": "Zughy",
+      "licensing": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMinetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg"
+    },
+    "warning": null
+  },
+  {
+    "thumbnails": [
+      "ep - thumbnail A.png",
+      "ep - thumbnail B.png",
+      "ep - thumbnail C.png"
+    ],
+    "hero": "None",
+    "inset": "None"
+  }
+]
