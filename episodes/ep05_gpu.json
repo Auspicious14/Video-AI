@@ -1,0 +1,385 @@
+{
+  "title": "Why Graphics Cards Are Suddenly So Expensive",
+  "description": "A graphics card is mostly memory, and memory is being bought by AI data centres. Why GPU prices have jumped, what is confirmed and what is only reported, how long forecasts say it could last, and what to do before you buy.\n\nSources:\nEngadget (7 Nov 2026) — ~70% of DRAM projected to data centres, Micron/Samsung/SK hynix ~90% of DRAM, JP Morgan, HBM, Micron 2027 sold out, SK hynix 4-5 years, Japan price gap, PS5 Pro: https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/\nTom's Hardware via noobfeed (3 Dec 2026) — Nov 27 listings (RTX 5090 ~$6,500 at Newegg vs ~$2,000 launch; 5080 ~$2,150; 5070 Ti ~$1,480) and TrendForce DRAM forecast: https://www.noobfeed.com/hardware/gpu-price-ram-ssd-market\nPC Gamer (30 Jul 2026) — reported Nvidia GPU kit increase of 20-30% (unconfirmed): https://pcgamer.com/hardware/graphics-cards/the-memory-crisis-keeps-getting-worse-nvidia-graphics-card-prices-now-rumoured-to-increase-by-as-much-as-30-percent\nTom's Hardware (24 Nov 2025) — AMD reportedly raising prices at least 10% (unconfirmed): https://www.tomshardware.com/pc-components/gpus/amd-to-raise-graphics-card-prices-by-at-least-10-percent-in-2026-price-surge-attributed-to-ongoing-ai-related-dram-supply-crisis\nIDC (18 Dec 2025) — HBM wafers are a zero-sum trade-off: https://www.idc.com/resource-center/blog/global-memory-shortage-crisis-market-analysis-and-the-potential-impact-on-the-smartphone-and-pc-markets-in-2026/\nIDC (26 Feb 2026) — memory crisis and budget devices: https://www.idc.com/resource-center/blog/higher-asps-lower-unit-volumes-how-the-memory-crisis-is-reshaping-the-pc-and-smartphone-outlook\nWccftech — Nvidia RTX 50 uses GDDR7, AMD and Intel GDDR6: https://wccftech.com/nvidia-amd-increase-gpu-prices-in-2026-rising-dram-costs/\n\nPrices and forecasts are reported figures and can change. This is not financial or buying advice.",
+  "tags": [
+    "graphics card prices",
+    "GPU prices",
+    "RTX 5090",
+    "memory shortage",
+    "GDDR7",
+    "HBM",
+    "AI",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "16:9",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "Your graphics card is mostly memory",
+  "cta": "",
+  "subtitles": true,
+  "thumbnail_text": "GPU PRICES\nDOUBLED?",
+  "logo": "assets/brand/second_order_overlay.png",
+  "end_card": "assets/brand/second_order_overlay.png",
+  "end_card_seconds": 3.0,
+  "thumbnail_stat": "2x",
+  "thumbnail_image": "wikimedia:graphics card",
+  "thumbnail_inset": "wikimedia:File:AMD Fiji GPU package with GPU, HBM memory and interposer.jpg",
+  "full_video_url": "",
+  "shorts": [
+    {
+      "section": "Cold open",
+      "title": "This GPU launched at $1,999. One listing now says $6,500",
+      "cta": "Full video: Why Graphics Cards Are Suddenly So Expensive"
+    },
+    {
+      "section": "Where the memory went",
+      "title": "70% of the world's DRAM may go to data centres",
+      "cta": "Full video: Why Graphics Cards Are Suddenly So Expensive"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "In January 2025, Nvidia's top graphics card, the RTX 5090, launched at one thousand nine hundred and ninety-nine dollars. On the twenty-seventh of November, Tom's Hardware tracked one at Newegg for about sixty-five hundred. That is one listing, not an average. But look at the pattern: the RTX 5080 and the 5070 Ti were each listed at roughly double their launch price. So what happened to the graphics card?",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "graphics card gaming pc",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "chart",
+          "cue": "launched at",
+          "duration_weight": 1.8,
+          "chart": {
+            "title": "RTX 5090: launch vs one tracked listing",
+            "labels": [
+              "Launch, Jan 2025",
+              "Newegg listing, 27 Nov 2026"
+            ],
+            "values": [
+              1999,
+              6500
+            ],
+            "fmt": "${:,.0f}",
+            "source": "Tom's Hardware (one listing, not an average)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Nvidia GeForce graphics card",
+          "label": "RTX 5080, 5070 Ti: about 2x launch",
+          "cue": "But look at the pattern",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "pexels_video",
+          "query": "gaming pc rgb build",
+          "cue": "So what happened",
+          "duration_weight": 1.2
+        }
+      ]
+    },
+    {
+      "title": "A graphics card is mostly memory",
+      "narration": "Here is something most people never think about. A graphics card is not just a chip. Around the processor sits a block of fast memory, called VRAM, and it is made from the same family of memory as the RAM in your computer. Nvidia's current cards use a type called GDDR7. AMD and Intel mostly use GDDR6. Both come from the same few memory makers we met in the RAM video. So when memory gets scarce, the graphics card feels it too.",
+      "scenes": [
+        {
+          "kind": "wikimedia",
+          "query": "graphics card memory chips GDDR",
+          "label": "VRAM: memory chips around the GPU",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "text_card",
+          "text": "GDDR7  →  Nvidia RTX 50\nGDDR6  →  AMD and Intel mostly",
+          "cue": "Nvidia's current cards",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "pexels_video",
+          "query": "computer hardware assembly motherboard",
+          "label": "Same memory makers as RAM",
+          "cue": "Both come from the same few",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Where the memory went",
+      "narration": "So where did the memory go? Engadget reports that roughly seventy percent of the world's DRAM supply is projected to go to data centres this year. Micron, Samsung and SK hynix make about ninety percent of all DRAM. AI data centres want a special stacked memory called HBM, which sells for roughly thirty percent more than ordinary DRAM. Micron has already sold about three quarters of its 2027 HBM output. When the best customer pays more, everyone else waits.",
+      "scenes": [
+        {
+          "kind": "news",
+          "news": {
+            "url": "https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/",
+            "headline": "There is no end in sight for the GPU supply problem",
+            "outlet": "Engadget",
+            "date": "7 Nov 2026"
+          },
+          "cue": "So where did the memory go",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "chart",
+          "cue": "roughly seventy percent",
+          "duration_weight": 2.0,
+          "chart": {
+            "title": "Projected share of 2026 DRAM supply",
+            "labels": [
+              "Data centres",
+              "Everyone else"
+            ],
+            "values": [
+              70,
+              30
+            ],
+            "fmt": "{:.0f}%",
+            "source": "Engadget (projection)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Radeon Fury X",
+          "label": "HBM: stacked memory beside the chip",
+          "cue": "AI data centres want a special",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "data center server racks",
+          "label": "Micron: 75% of 2027 HBM sold",
+          "cue": "Micron has already sold",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Zero-sum wafers",
+      "narration": "Here is the part that explains graphics cards. Memory is made on silicon wafers, and a wafer can only become one thing. IDC puts it bluntly: every wafer used for an HBM stack on an Nvidia chip is a wafer denied to the memory in a mid-range phone or the SSD in a laptop. J.P. Morgan projects that DRAM prices will be up about four hundred percent from 2024 by the end of this year. Graphics memory is a different type, but it comes from the same few makers, in the same factories.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "silicon wafer manufacturing",
+          "label": "A wafer can become only one thing",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "chart",
+          "cue": "J.P. Morgan projects",
+          "duration_weight": 2.2,
+          "chart": {
+            "title": "DRAM price index (2024 = 100), projection",
+            "labels": [
+              "2024",
+              "End of 2026"
+            ],
+            "values": [
+              100,
+              500
+            ],
+            "fmt": "{:.0f}",
+            "source": "J.P. Morgan, via Engadget (projection)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "pexels_video",
+          "query": "semiconductor factory machine",
+          "label": "Same makers, same factories",
+          "cue": "Graphics memory is a different type",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "The price ripple",
+      "narration": "The result shows up in what chip makers charge. In late November 2025, analysts reported that AMD told partners to expect at least ten percent higher prices. In July 2026, a Taiwanese outlet reported that Nvidia was raising the price of its graphics kits, the chip plus memory sold to card makers, by twenty to thirty percent. Neither was officially confirmed by the companies. But card makers rarely absorb a cost like that. They usually pass it on.",
+      "scenes": [
+        {
+          "kind": "news",
+          "news": {
+            "url": "https://www.tomshardware.com/pc-components/gpus/amd-to-raise-graphics-card-prices-by-at-least-10-percent-in-2026-price-surge-attributed-to-ongoing-ai-related-dram-supply-crisis",
+            "headline": "AMD to allegedly raise graphics card prices by at least 10% in 2026",
+            "outlet": "Tom's Hardware",
+            "date": "24 Nov 2025"
+          },
+          "cue": "In late November",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "news",
+          "news": {
+            "url": "https://pcgamer.com/hardware/graphics-cards/the-memory-crisis-keeps-getting-worse-nvidia-graphics-card-prices-now-rumoured-to-increase-by-as-much-as-30-percent",
+            "headline": "The memory crisis keeps getting worse: Nvidia graphics card prices now rumoured to increase by as much as 30%",
+            "outlet": "PC Gamer",
+            "date": "30 Jul 2026"
+          },
+          "cue": "In July 2026",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "shipping boxes warehouse conveyor",
+          "label": "Reported, not confirmed",
+          "cue": "Neither was officially confirmed",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Cheap hardware suffers",
+      "narration": "You might think cheap products escape. They do not. IDC says the maths simply stops working for a one hundred and fifty dollar phone or a four hundred dollar laptop when memory costs double or triple. Budget devices run on thin margins, so there is little room to absorb a bigger memory bill. Either the price goes up, or the product gets less memory. That is how a shortage in data centres quietly becomes a worse deal at the bottom of the market.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "budget smartphone store shelf",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "text_card",
+          "text": "Cheap devices: thin margins\nlittle room to absorb memory costs",
+          "cue": "Budget devices run on thin margins",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "laptop store customer comparing",
+          "label": "Higher price, or less memory",
+          "cue": "Either the price goes up",
+          "duration_weight": 1.4
+        }
+      ]
+    },
+    {
+      "title": "Beyond graphics cards",
+      "narration": "It is not only graphics cards. Engadget notes that GameStop has been reselling the PS5 Pro about five hundred dollars above its list price. And Valve said the Steam Deck was out of stock because of memory and storage shortages. A console, a handheld, a graphics card: three different products, one shared ingredient.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "gamer playing video game console",
+          "duration_weight": 1.2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "PlayStation 5 Pro console",
+          "label": "PS5 Pro: about $500 over list, resold",
+          "cue": "Engadget notes that GameStop",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Steam Deck",
+          "label": "Steam Deck: out of stock",
+          "cue": "Valve said the Steam Deck",
+          "duration_weight": 1.8
+        }
+      ]
+    },
+    {
+      "title": "Not a straight line",
+      "narration": "None of this moves in a straight line. PC Gamer noted that Nvidia card prices had been fairly stable for about twenty weeks before the reported July increase. The 5090 listing is a flagship, not the card most people buy. And prices differ by country: Engadget, citing Tom's Hardware, says some gaming graphics cards in Japan cost about forty-one percent more than in the United States. So treat any single price as a data point, not the price of everything.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "price tag electronics store",
+          "duration_weight": 1.2
+        },
+        {
+          "kind": "text_card",
+          "text": "One tracked listing\nis not the market average",
+          "cue": "The 5090 listing is a flagship",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Akihabara Tokyo electronics shops",
+          "label": "Japan: some GPUs about 41% above US",
+          "cue": "And prices differ by country",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "person checking prices on laptop",
+          "cue": "So treat any single price",
+          "duration_weight": 1.2
+        }
+      ]
+    },
+    {
+      "title": "When will it end",
+      "narration": "Nobody knows, and the forecasts disagree. TrendForce said in late November that ordinary DRAM contract prices could start falling in early 2028, with increases slowing through 2027. Micron says supply will be much tighter in 2027 and 2028. SK hynix's chairman says building enough wafer supply takes at least four to five years. Acer's CEO thinks prices could plateau next year. These are contract prices for big buyers, not what you pay at a shop.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "semiconductor factory clean room",
+          "duration_weight": 1.2
+        },
+        {
+          "kind": "text_card",
+          "text": "Early 2028: DRAM contract prices may start falling (TrendForce)\n2027–28: supply \"much tighter\" (Micron)\nNew wafer supply: 4–5 years (SK hynix)",
+          "cue": "TrendForce said",
+          "duration_weight": 2.4
+        },
+        {
+          "kind": "pexels_video",
+          "query": "construction site factory building",
+          "label": "New capacity takes 4–5 years",
+          "cue": "SK hynix's chairman",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "pexels_video",
+          "query": "business meeting forecast chart",
+          "label": "Contract prices, not shop prices",
+          "cue": "These are contract prices",
+          "duration_weight": 1.2
+        }
+      ]
+    },
+    {
+      "title": "What to do",
+      "narration": "So what should you do? First, ask whether you need a new card at all. The one you own does not get more expensive. Second, if you must buy, compare the price for the performance you need, and check the memory size, because memory is now a bigger part of the bill. Third, last generation and used cards can be worth a look. And do not panic buy. The reported Nvidia increase was never confirmed.",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "gamer using computer at desk",
+          "duration_weight": 1.2
+        },
+        {
+          "kind": "wikimedia",
+          "query": "graphics card installed in computer",
+          "label": "Compare price for the performance",
+          "cue": "Second, if you must buy",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "person thinking at computer",
+          "cue": "And do not panic buy",
+          "duration_weight": 1.2
+        }
+      ]
+    },
+    {
+      "title": "What is next",
+      "narration": "Here is the second-order lesson. Memory for AI did not only make RAM expensive. It reached storage, and now it reaches the graphics card, the console and the handheld. Each looks like a separate product, but they all draw from the same few factories. When one buyer is willing to pay more than everyone else, everyone else pays the difference. Next time: why can't memory makers just build more factories?",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "abstract data center night lights",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "text_card",
+          "text": "SECOND ORDER\nWhy Graphics Cards Are Suddenly So Expensive",
+          "cue": "Next time",
+          "duration_weight": 1.5
+        }
+      ]
+    }
+  ]
+}

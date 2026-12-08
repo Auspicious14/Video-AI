@@ -1,0 +1,69 @@
+{
+  "title": "This GPU launched at $1,999. One listing now says $6,500",
+  "description": "This GPU launched at $1,999. One listing now says $6,500. A one-minute cut from the full Second Order video.\n\nSources:\nEngadget (7 Nov 2026) — ~70% of DRAM projected to data centres, Micron/Samsung/SK hynix ~90% of DRAM, JP Morgan, HBM, Micron 2027 sold out, SK hynix 4-5 years, Japan price gap, PS5 Pro: https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/\nTom's Hardware via noobfeed (3 Dec 2026) — Nov 27 listings (RTX 5090 ~$6,500 at Newegg vs ~$2,000 launch; 5080 ~$2,150; 5070 Ti ~$1,480) and TrendForce DRAM forecast: https://www.noobfeed.com/hardware/gpu-price-ram-ssd-market\nPC Gamer (30 Jul 2026) — reported Nvidia GPU kit increase of 20-30% (unconfirmed): https://pcgamer.com/hardware/graphics-cards/the-memory-crisis-keeps-getting-worse-nvidia-graphics-card-prices-now-rumoured-to-increase-by-as-much-as-30-percent\nTom's Hardware (24 Nov 2025) — AMD reportedly raising prices at least 10% (unconfirmed): https://www.tomshardware.com/pc-components/gpus/amd-to-raise-graphics-card-prices-by-at-least-10-percent-in-2026-price-surge-attributed-to-ongoing-ai-related-dram-supply-crisis\nIDC (18 Dec 2025) — HBM wafers are a zero-sum trade-off: https://www.idc.com/resource-center/blog/global-memory-shortage-crisis-market-analysis-and-the-potential-impact-on-the-smartphone-and-pc-markets-in-2026/\nIDC (26 Feb 2026) — memory crisis and budget devices: https://www.idc.com/resource-center/blog/higher-asps-lower-unit-volumes-how-the-memory-crisis-is-reshaping-the-pc-and-smartphone-outlook\nWccftech — Nvidia RTX 50 uses GDDR7, AMD and Intel GDDR6: https://wccftech.com/nvidia-amd-increase-gpu-prices-in-2026-rising-dram-costs/\n\nPrices and forecasts are reported figures and can change. This is not financial or buying advice.\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "graphics card prices",
+    "GPU prices",
+    "RTX 5090",
+    "memory shortage",
+    "GDDR7",
+    "HBM",
+    "AI",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "This GPU launched at $1,999. One listing now says $6,500",
+  "cta": "Full video: Why Graphics Cards Are Suddenly So Expensive",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "",
+  "sections": [
+    {
+      "title": "Cold open",
+      "narration": "In January 2025, Nvidia's top graphics card, the RTX 5090, launched at one thousand nine hundred and ninety-nine dollars. On the twenty-seventh of November, Tom's Hardware tracked one at Newegg for about sixty-five hundred. That is one listing, not an average. But look at the pattern: the RTX 5080 and the 5070 Ti were each listed at roughly double their launch price. So what happened to the graphics card?",
+      "scenes": [
+        {
+          "kind": "pexels_video",
+          "query": "graphics card gaming pc",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "chart",
+          "cue": "launched at",
+          "duration_weight": 1.8,
+          "chart": {
+            "title": "RTX 5090: launch vs one tracked listing",
+            "labels": [
+              "Launch, Jan 2025",
+              "Newegg listing, 27 Nov 2026"
+            ],
+            "values": [
+              1999,
+              6500
+            ],
+            "fmt": "${:,.0f}",
+            "source": "Tom's Hardware (one listing, not an average)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Nvidia GeForce graphics card",
+          "label": "RTX 5080, 5070 Ti: about 2x launch",
+          "cue": "But look at the pattern",
+          "duration_weight": 1.6
+        },
+        {
+          "kind": "pexels_video",
+          "query": "gaming pc rgb build",
+          "cue": "So what happened",
+          "duration_weight": 1.2
+        }
+      ]
+    }
+  ]
+}

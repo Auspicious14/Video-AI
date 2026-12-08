@@ -1,0 +1,76 @@
+{
+  "title": "70% of the world's DRAM may go to data centres",
+  "description": "70% of the world's DRAM may go to data centres. A one-minute cut from the full Second Order video.\n\nSources:\nEngadget (7 Nov 2026) — ~70% of DRAM projected to data centres, Micron/Samsung/SK hynix ~90% of DRAM, JP Morgan, HBM, Micron 2027 sold out, SK hynix 4-5 years, Japan price gap, PS5 Pro: https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/\nTom's Hardware via noobfeed (3 Dec 2026) — Nov 27 listings (RTX 5090 ~$6,500 at Newegg vs ~$2,000 launch; 5080 ~$2,150; 5070 Ti ~$1,480) and TrendForce DRAM forecast: https://www.noobfeed.com/hardware/gpu-price-ram-ssd-market\nPC Gamer (30 Jul 2026) — reported Nvidia GPU kit increase of 20-30% (unconfirmed): https://pcgamer.com/hardware/graphics-cards/the-memory-crisis-keeps-getting-worse-nvidia-graphics-card-prices-now-rumoured-to-increase-by-as-much-as-30-percent\nTom's Hardware (24 Nov 2025) — AMD reportedly raising prices at least 10% (unconfirmed): https://www.tomshardware.com/pc-components/gpus/amd-to-raise-graphics-card-prices-by-at-least-10-percent-in-2026-price-surge-attributed-to-ongoing-ai-related-dram-supply-crisis\nIDC (18 Dec 2025) — HBM wafers are a zero-sum trade-off: https://www.idc.com/resource-center/blog/global-memory-shortage-crisis-market-analysis-and-the-potential-impact-on-the-smartphone-and-pc-markets-in-2026/\nIDC (26 Feb 2026) — memory crisis and budget devices: https://www.idc.com/resource-center/blog/higher-asps-lower-unit-volumes-how-the-memory-crisis-is-reshaping-the-pc-and-smartphone-outlook\nWccftech — Nvidia RTX 50 uses GDDR7, AMD and Intel GDDR6: https://wccftech.com/nvidia-amd-increase-gpu-prices-in-2026-rising-dram-costs/\n\nPrices and forecasts are reported figures and can change. This is not financial or buying advice.\n\n#Shorts",
+  "tags": [
+    "shorts",
+    "graphics card prices",
+    "GPU prices",
+    "RTX 5090",
+    "memory shortage",
+    "GDDR7",
+    "HBM",
+    "AI",
+    "tech economics",
+    "second order effects"
+  ],
+  "aspect_ratio": "9:16",
+  "voice": "am_adam",
+  "music": "assets/music/second_order_bed.mp3",
+  "hook": "70% of the world's DRAM may go to data centres",
+  "cta": "Full video: Why Graphics Cards Are Suddenly So Expensive",
+  "subtitles": true,
+  "logo": "assets/brand/second_order_overlay.png",
+  "full_video_url": "",
+  "sections": [
+    {
+      "title": "Where the memory went",
+      "narration": "So where did the memory go? Engadget reports that roughly seventy percent of the world's DRAM supply is projected to go to data centres this year. Micron, Samsung and SK hynix make about ninety percent of all DRAM. AI data centres want a special stacked memory called HBM, which sells for roughly thirty percent more than ordinary DRAM. Micron has already sold about three quarters of its 2027 HBM output. When the best customer pays more, everyone else waits.",
+      "scenes": [
+        {
+          "kind": "news",
+          "news": {
+            "url": "https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/",
+            "headline": "There is no end in sight for the GPU supply problem",
+            "outlet": "Engadget",
+            "date": "7 Nov 2026"
+          },
+          "cue": "So where did the memory go",
+          "duration_weight": 1.4
+        },
+        {
+          "kind": "chart",
+          "cue": "roughly seventy percent",
+          "duration_weight": 2.0,
+          "chart": {
+            "title": "Projected share of 2026 DRAM supply",
+            "labels": [
+              "Data centres",
+              "Everyone else"
+            ],
+            "values": [
+              70,
+              30
+            ],
+            "fmt": "{:.0f}%",
+            "source": "Engadget (projection)",
+            "stagger_seconds": 1.0
+          }
+        },
+        {
+          "kind": "wikimedia",
+          "query": "Radeon Fury X",
+          "label": "HBM: stacked memory beside the chip",
+          "cue": "AI data centres want a special",
+          "duration_weight": 1.8
+        },
+        {
+          "kind": "pexels_video",
+          "query": "data center server racks",
+          "label": "Micron: 75% of 2027 HBM sold",
+          "cue": "Micron has already sold",
+          "duration_weight": 1.4
+        }
+      ]
+    }
+  ]
+}
