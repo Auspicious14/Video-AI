@@ -69,8 +69,8 @@
         },
         {
           "kind": "wikimedia",
-          "query": "Nvidia GeForce graphics card",
-          "label": "RTX 5080, 5070 Ti: about 2x launch",
+          "query": "File:黑神话：悟空性能测试！需要什么显卡才能玩？(极客湾Geekerwan) (2160p 60fps VP9-160kbit Opus)-00.00.18.325.png",
+          "label": "Modern GeForce cards",
           "cue": "But look at the pattern",
           "duration_weight": 1.6
         },
@@ -87,8 +87,8 @@
       "narration": "Here is something most people never think about. A graphics card is not just a chip. Around the processor sits a block of fast memory, called VRAM, and it is made from the same family of memory as the RAM in your computer. Nvidia's current cards use a type called GDDR7. AMD and Intel mostly use GDDR6. Both come from the same few memory makers we met in the RAM video. So when memory gets scarce, the graphics card feels it too.",
       "scenes": [
         {
-          "kind": "wikimedia",
-          "query": "graphics card memory chips GDDR",
+          "kind": "pexels_video",
+          "query": "graphics card close up circuit",
           "label": "VRAM: memory chips around the GPU",
           "duration_weight": 1.8
         },
@@ -265,7 +265,7 @@
         },
         {
           "kind": "wikimedia",
-          "query": "PlayStation 5 Pro console",
+          "query": "File:PlayStation 5 Pro no disc drive.jpg",
           "label": "PS5 Pro: about $500 over list, resold",
           "cue": "Engadget notes that GameStop",
           "duration_weight": 1.8
@@ -350,8 +350,8 @@
           "duration_weight": 1.2
         },
         {
-          "kind": "wikimedia",
-          "query": "graphics card installed in computer",
+          "kind": "pexels_video",
+          "query": "installing graphics card pc",
           "label": "Compare price for the performance",
           "cue": "Second, if you must buy",
           "duration_weight": 1.8
