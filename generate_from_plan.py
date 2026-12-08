@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render a documentary from a production plan (no LLM).")
     parser.add_argument("plan", type=Path, help="path to production.json")
     parser.add_argument("--out", type=Path, default=None, help="output mp4 (default: renders/<Video Title>/<Video Title>.mp4)")
+    parser.add_argument("--allow-fallback", action="store_true",
+                        help="render even if Kokoro is unavailable (uses the robotic gTTS/Edge voice)")
     parser.add_argument("--dry-run", action="store_true", help="validate and summarise only; no network")
     args = parser.parse_args(argv)
 
@@ -55,7 +57,14 @@ def main(argv: list[str] | None = None) -> int:
     else:
         out = args.out
 
+    from services.audio import _kokoro
     from services.plan_mode.runner import run_plan  # heavy imports only for a real run
+
+    if not _kokoro.is_ready and not args.allow_fallback:
+        print("\nKokoro voice is NOT available, so this would render with the robotic fallback voice.", file=sys.stderr)
+        print(f"Reason: {_kokoro.error or 'unknown'}", file=sys.stderr)
+        print("Fix that and rerun, or add --allow-fallback to render anyway.", file=sys.stderr)
+        return 3
 
     result = asyncio.run(run_plan(plan, out, plan_dir=args.plan.resolve().parent))
     print(f"\nDone: {result.video_path.resolve()} ({result.duration_seconds:.0f}s)")

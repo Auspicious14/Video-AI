@@ -92,6 +92,7 @@ class KokoroProvider:
         self._pipeline = None
         self._current_voice: str = ""
         self._ready = False
+        self.error: str = ""
         self._init()
 
     def _build(self, voice: str):
@@ -115,6 +116,7 @@ class KokoroProvider:
             logger.info("Kokoro TTS initialised (%s)", DEFAULT_KOKORO_VOICE)
         except Exception as exc:
             logger.warning("Kokoro TTS unavailable: %s", exc)
+            self.error = f"{type(exc).__name__}: {exc}"
             self._ready = False
 
     @property
